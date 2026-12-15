@@ -482,10 +482,6 @@
     <div class="hidden" aria-hidden="true">
     </div>
 
-    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (5 CORE FEATURES) -->
-    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2 sm:px-4">
-      <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
-        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
     <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (4 CORE FEATURES) -->
     <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2.5 sm:px-4">
       <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
@@ -543,9 +539,9 @@
       <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/30 blur-2xl pointer-events-none"></div>
       
       <!-- Header Row: Exam Title, Live Status & Edit Trigger -->
-      <div class="flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group" onclick="openExamSetupModal()">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/30 ring-2 ring-sky-400/20 group-hover:scale-105 transition-transform flex-shrink-0">
+      <div class="flex items-start justify-between gap-2.5">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer group" onclick="openExamSetupModal()">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/30 ring-2 ring-sky-400/20 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
             🎯
           </div>
           <div class="min-w-0 flex-1">
@@ -559,13 +555,13 @@
                 TARGET ACTIVE
               </span>
             </div>
-            <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate group-hover:text-sky-500 transition-colors mt-0.5" id="displayTargetExamName">
+            <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] leading-snug break-words group-hover:text-sky-500 transition-colors mt-1" style="overflow-wrap: anywhere;" id="displayTargetExamName">
               UPSC Civil Services
             </h2>
           </div>
         </div>
 
-        <button onclick="openExamSetupModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl st-subtle text-[11px] font-extrabold text-sky-600 dark:text-sky-400 border border-sky-500/25 hover:bg-sky-500/10 active:scale-95 transition-all shadow-sm flex-shrink-0">
+        <button onclick="openExamSetupModal()" class="min-h-[38px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl st-subtle text-[11px] font-extrabold text-sky-600 dark:text-sky-400 border border-sky-500/25 hover:bg-sky-500/10 active:scale-95 transition-all shadow-sm flex-shrink-0">
           <span>✏️</span> <span>Edit</span>
         </button>
       </div>
@@ -638,13 +634,13 @@
 
         <!-- Aspirant Manifesto Strip -->
         <div class="p-2.5 rounded-xl st-subtle border border-indigo-500/20 bg-indigo-500/5 flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <span class="text-sm flex-shrink-0">🎯</span>
-            <span id="lblManifestoPost" class="font-extrabold text-[var(--st-text-head)] text-[11px] truncate">
+          <div class="flex items-start gap-2 min-w-0 flex-1">
+            <span class="text-sm flex-shrink-0 mt-0.5">🎯</span>
+            <span id="lblManifestoPost" class="font-extrabold text-[var(--st-text-head)] text-[11px] leading-snug break-words" style="overflow-wrap: anywhere;">
               Target: AIR Under 100 / Dream Service
             </span>
           </div>
-          <button onclick="editAspirantManifesto()" class="px-2 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-black hover:bg-sky-500/20 active:scale-90 transition-all flex-shrink-0">
+          <button onclick="editAspirantManifesto()" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-black hover:bg-sky-500/20 active:scale-90 transition-all flex-shrink-0">
             Edit Goal
           </button>
         </div>
@@ -3690,7 +3686,15 @@
 
     function updateStudentNameDisplay() {
       const el = document.getElementById('displayHeaderStudentName');
-      if (el) el.textContent = studentName || 'Aspirant';
+      if (el) el.textContent = (studentName || 'Aspirant').trim();
+    }
+
+    function formatDisplayTitleCase(str) {
+      return String(str || '')
+        .trim()
+        .replace(/\b([a-z])([a-z]*)/gi, function (_, first, rest) {
+          return first.toUpperCase() + rest.toLowerCase();
+        });
     }
 
     function toggleAppTheme() {
@@ -3752,6 +3756,9 @@
       activeTab = tabId;
       playHapticPop(520, 'sine', 0.05);
 
+      const ACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+      const INACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+
       const tabs = ['matrix', 'spacedhub', 'feynman', 'analytics'];
       tabs.forEach(t => {
         const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
@@ -3760,12 +3767,14 @@
         if (t === tabId) {
           if (content) content.classList.remove('hidden');
           if (navBtn) {
-            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+            navBtn.className = ACTIVE_NAV_CLASS;
+            navBtn.setAttribute('aria-current', 'page');
           }
         } else {
           if (content) content.classList.add('hidden');
           if (navBtn) {
-            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+            navBtn.className = INACTIVE_NAV_CLASS;
+            navBtn.removeAttribute('aria-current');
           }
         }
       });
@@ -6557,22 +6566,20 @@
 
       function activateTab() {
         try {
+          const INACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
           const allTabs = ['matrix', 'spacedhub', 'focus', 'mocks', 'feynman', 'warroom', 'analytics'];
           allTabs.forEach(t => {
             const el = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
             const btn = document.getElementById(`navBtn_${t}`);
             if (el) el.classList.add('hidden');
             if (btn) {
-              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+              btn.className = INACTIVE_NAV_CLASS;
+              btn.removeAttribute('aria-current');
             }
           });
 
           const targetSection = document.getElementById('tabContentExamtracker');
-          const targetBtn = document.getElementById('navBtn_examtracker');
           if (targetSection) targetSection.classList.remove('hidden');
-          if (targetBtn) {
-            targetBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
-          }
           if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
             window.SmartStudyMenu.syncActiveSection('examtracker');
           }
@@ -6586,11 +6593,7 @@
           const origSwitchTab = window.switchTab;
           window.switchTab = function (tabId) {
             const sec = document.getElementById('tabContentExamtracker');
-            const btn = document.getElementById('navBtn_examtracker');
             if (sec) sec.classList.add('hidden');
-            if (btn) {
-              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
-            }
             return origSwitchTab.apply(this, arguments);
           };
           window.switchTab.__examTrackerWrapped = true;
@@ -7897,10 +7900,11 @@
           const p = (currentUserRecord && currentUserRecord.profile) ? currentUserRecord.profile : {};
           const displayName = p.fullName || localStorage.getItem('st_student_name') || 'Aspirant';
           const email = p.email || 'Offline Local Mode';
+          const formattedCity = p.cityState ? (typeof formatDisplayTitleCase === 'function' ? formatDisplayTitleCase(p.cityState) : p.cityState) : '';
           const examTitle = p.examStage ? `${p.examName || 'Exam'} (${p.examStage})` : (p.examName || localStorage.getItem('st_target_exam_name') || 'UPSC CSE');
           const moreSummary = [
             p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : '',
-            p.cityState || '',
+            formattedCity,
             p.optionalSubjects || ''
           ].filter(Boolean).join(' • ') || (p.dreamGoal || 'Target Active');
 
@@ -7910,7 +7914,7 @@
           setEl('menuProfileEmail', email);
           setEl('menuProfileExam', examTitle);
           setEl('menuProfileMoreInfo', moreSummary);
-          setEl('liveCardUserBatch', [p.cityState, p.optionalSubjects, p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : ''].filter(Boolean).join(' • ') || examTitle);
+          setEl('liveCardUserBatch', [formattedCity, p.optionalSubjects, p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : ''].filter(Boolean).join(' • ') || examTitle);
           setEl('liveCardUserBio', p.bioNotes || p.dreamGoal || 'Tap Menu ➔ Edit Profile to update mobile, city, batch & strategy notes.');
         } catch (e) {}
       }
