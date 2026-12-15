@@ -480,34 +480,30 @@
 
     <!-- Hidden nav button proxies to preserve existing switchTab() & ExamSyllabusModule references -->
     <div class="hidden" aria-hidden="true">
+      <button type="button" id="navBtn_examtracker"></button>
     </div>
 
-    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (5 CORE FEATURES) -->
-    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2 sm:px-4">
-      <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
-        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
+    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (4 CORE FEATURES) -->
+    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-3 sm:px-5">
+      <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
+        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
           <span class="text-base leading-none">📋</span>
           <span class="tracking-tight">Matrix</span>
         </button>
 
-        <button type="button" id="navBtn_spacedhub" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('spacedhub')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
+        <button type="button" id="navBtn_spacedhub" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('spacedhub')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
           <span class="text-base leading-none">🔁</span>
           <span class="tracking-tight">Revision</span>
         </button>
 
-        <button type="button" id="navBtn_feynman" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('feynman')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
+        <button type="button" id="navBtn_feynman" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('feynman')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
           <span class="text-base leading-none">💡</span>
           <span class="tracking-tight">Recall</span>
         </button>
 
-        <button type="button" id="navBtn_analytics" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('analytics')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
+        <button type="button" id="navBtn_analytics" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('analytics')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
           <span class="text-base leading-none">📈</span>
           <span class="tracking-tight">Charts</span>
-        </button>
-
-        <button type="button" id="navBtn_examtracker" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('examtracker')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
-          <span class="text-base leading-none">🎓</span>
-          <span class="tracking-tight">Syllabus</span>
         </button>
       </div>
     </nav>
@@ -6397,7 +6393,7 @@
             const btn = document.getElementById(`navBtn_${t}`);
             if (el) el.classList.add('hidden');
             if (btn) {
-              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
             }
           });
 
@@ -6405,10 +6401,7 @@
           const targetBtn = document.getElementById('navBtn_examtracker');
           if (targetSection) targetSection.classList.remove('hidden');
           if (targetBtn) {
-            targetBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
-          }
-          if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
-            window.SmartStudyMenu.syncActiveSection('examtracker');
+            targetBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95";
           }
           playSound(540);
           render();
@@ -6423,7 +6416,7 @@
             const btn = document.getElementById('navBtn_examtracker');
             if (sec) sec.classList.add('hidden');
             if (btn) {
-              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
             }
             return origSwitchTab.apply(this, arguments);
           };
@@ -8396,11 +8389,7 @@
           try {
             closeMenu();
             updateMenuActiveHighlight(tabId);
-            if (tabId === 'examtracker') {
-              if (window.ExamSyllabusModule && typeof window.ExamSyllabusModule.activateTab === 'function') {
-                window.ExamSyllabusModule.activateTab();
-              }
-            } else if (typeof switchTab === 'function') {
+            if (typeof switchTab === 'function') {
               switchTab(tabId);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
