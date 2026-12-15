@@ -235,6 +235,10 @@
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.55)); }
       50% { transform: scale(1.15); filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.75)); }
     }
+    @keyframes stRotateRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     @keyframes stLiveGlow {
       0%, 100% {
         box-shadow: 0 0 15px rgba(14, 165, 233, 0.4), 0 0 30px rgba(59, 130, 246, 0.2);
@@ -276,6 +280,10 @@
 
     .st-animate-fade {
       animation: stFadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .st-float-icon {
+      display: inline-block;
+      animation: stFloat 3.2s ease-in-out infinite;
     }
     .st-flame-icon {
       display: inline-block;
@@ -474,10 +482,14 @@
     <div class="hidden" aria-hidden="true">
     </div>
 
+    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (5 CORE FEATURES) -->
+    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2 sm:px-4">
+      <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
     <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (4 CORE FEATURES) -->
     <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2.5 sm:px-4">
       <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
-        <button type="button" id="navBtn_matrix" aria-current="page" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
+        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
           <span class="text-base leading-none">📋</span>
           <span class="tracking-tight">Matrix</span>
         </button>
@@ -498,6 +510,7 @@
         </button>
       </div>
     </nav>
+    <button type="button" id="navBtn_examtracker" class="hidden" aria-hidden="true"></button>
 
   <!-- MAIN SCROLLABLE MOBILE CONTENT CONTAINER -->
   <main class="app-scroll-body px-3.5 sm:px-5 pt-4 space-y-4 max-w-lg mx-auto w-full">
@@ -530,9 +543,9 @@
       <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/30 blur-2xl pointer-events-none"></div>
       
       <!-- Header Row: Exam Title, Live Status & Edit Trigger -->
-      <div class="flex items-start justify-between gap-2.5">
-        <div class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer group" onclick="openExamSetupModal()">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/30 ring-2 ring-sky-400/20 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group" onclick="openExamSetupModal()">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/30 ring-2 ring-sky-400/20 group-hover:scale-105 transition-transform flex-shrink-0">
             🎯
           </div>
           <div class="min-w-0 flex-1">
@@ -546,13 +559,13 @@
                 TARGET ACTIVE
               </span>
             </div>
-            <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] leading-snug break-words group-hover:text-sky-500 transition-colors mt-1" style="overflow-wrap: anywhere;" id="displayTargetExamName">
+            <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate group-hover:text-sky-500 transition-colors mt-0.5" id="displayTargetExamName">
               UPSC Civil Services
             </h2>
           </div>
         </div>
 
-        <button onclick="openExamSetupModal()" class="min-h-[38px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl st-subtle text-[11px] font-extrabold text-sky-600 dark:text-sky-400 border border-sky-500/25 hover:bg-sky-500/10 active:scale-95 transition-all shadow-sm flex-shrink-0">
+        <button onclick="openExamSetupModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl st-subtle text-[11px] font-extrabold text-sky-600 dark:text-sky-400 border border-sky-500/25 hover:bg-sky-500/10 active:scale-95 transition-all shadow-sm flex-shrink-0">
           <span>✏️</span> <span>Edit</span>
         </button>
       </div>
@@ -625,13 +638,13 @@
 
         <!-- Aspirant Manifesto Strip -->
         <div class="p-2.5 rounded-xl st-subtle border border-indigo-500/20 bg-indigo-500/5 flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-start gap-2 min-w-0 flex-1">
-            <span class="text-sm flex-shrink-0 mt-0.5">🎯</span>
-            <span id="lblManifestoPost" class="font-extrabold text-[var(--st-text-head)] text-[11px] leading-snug break-words" style="overflow-wrap: anywhere;">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="text-sm flex-shrink-0">🎯</span>
+            <span id="lblManifestoPost" class="font-extrabold text-[var(--st-text-head)] text-[11px] truncate">
               Target: AIR Under 100 / Dream Service
             </span>
           </div>
-          <button onclick="editAspirantManifesto()" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-black hover:bg-sky-500/20 active:scale-90 transition-all flex-shrink-0">
+          <button onclick="editAspirantManifesto()" class="px-2 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-black hover:bg-sky-500/20 active:scale-90 transition-all flex-shrink-0">
             Edit Goal
           </button>
         </div>
@@ -936,17 +949,54 @@
             <div id="mobileDaysContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar p-1.5"></div>
           </div>
 
-          <!-- Instant Quick Add Subject Strip -->
-          <div class="p-2.5 rounded-2xl st-glass border border-sky-500/25 bg-sky-500/5 flex items-center gap-2">
-            <span class="text-base flex-shrink-0 pl-1">➕</span>
-            <input type="text" id="inputQuickMatrixSubject" placeholder="Quick add subject (e.g., Indian Economy)..." onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddSubjectFromMatrix();}" class="w-full bg-transparent text-xs font-bold text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none">
-            <button type="button" onclick="quickAddSubjectFromMatrix()" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-sm active:scale-95 transition-all flex-shrink-0">
-              Add
-            </button>
-          </div>
-
           <!-- Mobile Subject Cards Container -->
           <div id="mobileCardsContainer" class="space-y-3 pt-1"></div>
+        </div>
+
+        <!-- Hidden desktop table elements maintained to preserve JS queries -->
+        <div class="hidden">
+          <span id="displayLiveClockDisplay"></span>
+          <span id="liveClockDisplay"></span>
+          <span id="liveDateDisplay"></span>
+          <span id="badgeEfficiency"></span>
+          <span id="lblManifestoPost"></span>
+          <span id="metricTopSubject"></span>
+          <span id="metricTopSubjectScore"></span>
+          <span id="metricWeakSubject"></span>
+          <span id="card5Note"></span>
+          <span id="valPyqCorrect"></span>
+          <span id="displayTodayPyq"></span>
+          <span id="displayPyqAccuracy"></span>
+          <span id="selectSleepHours"></span>
+          <button id="btnEnergyHigh"></button>
+          <button id="btnEnergyMed"></button>
+          <button id="btnEnergyLow"></button>
+          <span id="valPyqWrong"></span>
+          <span id="telemetryBurnout"></span>
+          <span id="telemetryCutoffProb"></span>
+          <span id="btnDailyNotesText"></span>
+          <span id="mobileActiveDateBadge"></span>
+          <span id="desktopTableTitle"></span>
+          <span id="desktopTableSubtitle"></span>
+          <span id="desktopLangLabel"></span>
+          <span id="desktopThemeIcon"></span>
+          <span id="desktopThemeLabel"></span>
+          <span id="labelBtnAdd"></span>
+          <span id="labelBtnManage"></span>
+          <span id="appSubtitle"></span>
+          <span id="card4Title"></span>
+          <span id="card5Title"></span>
+          <span id="tabLabelMatrix"></span>
+          <span id="tabLabelFocus"></span>
+          <span id="tabLabelMocks"></span>
+          <span id="tabLabelWarroom"></span>
+          <span id="tabLabelAnalytics"></span>
+          <button id="btnDesktopSound"></button>
+          <table>
+            <thead id="desktopThead"></thead>
+            <tbody id="desktopTbody"></tbody>
+            <tfoot id="desktopTfoot"></tfoot>
+          </table>
         </div>
 
       </section>
@@ -1099,25 +1149,13 @@
             <span class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--st-text-muted)]">▼</span>
           </div>
 
-          <!-- Quick Add 1-7-30 Revision Log Form -->
-          <div class="p-3 rounded-2xl st-subtle border border-sky-500/25 bg-sky-500/5 space-y-2">
-            <span class="text-[10px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 block">➕ Quick Add 1-7-30 Revision Topic</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <select id="selectQuickSpacedSubject" class="w-full px-3 py-2 rounded-xl st-glass text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]"></select>
-              <input type="text" id="inputQuickSpacedTopic" placeholder="Topic name (e.g., Fundamental Rights)" class="w-full px-3 py-2 rounded-xl st-glass text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="text" id="inputQuickSpacedPages" placeholder="Pages / Note (e.g., Pg 12-25)" class="flex-1 px-3 py-2 rounded-xl st-glass text-xs font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
-              <button type="button" onclick="quickAddSpacedRevisionLog()" class="min-h-[38px] px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-sm active:scale-95 transition-all flex-shrink-0">
-                + Add Log
-              </button>
-            </div>
-          </div>
-
         </div>
 
         <!-- Mobile Card-based 1-7-30 Ledger List -->
         <div class="space-y-3" id="mobileSpacedCardsList"></div>
+
+        <!-- Hidden table to preserve renderSpacedHubTable DOM references -->
+      <table class="hidden"><tbody id="spacedHubTableBody"></tbody></table>
     </section>
 
       <!-- ================= TAB 5: FEYNMAN ACTIVE RECALL PRIME EXECUTIVE ================= -->
@@ -1696,6 +1734,22 @@
               <span id="clkTotalBreak" class="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400 block">0h</span>
             </div>
           </div>
+        </div>
+
+        <div class="hidden">
+          <span id="desktopTableTitle"></span>
+          <span id="desktopTableSubtitle"></span>
+          <span id="desktopLangLabel"></span>
+          <span id="desktopThemeIcon"></span>
+          <span id="desktopThemeLabel"></span>
+          <span id="labelBtnAdd"></span>
+          <span id="labelBtnManage"></span>
+          <span id="appSubtitle"></span>
+          <span id="tabLabelMatrix"></span>
+          <span id="tabLabelFocus"></span>
+          <span id="tabLabelMocks"></span>
+          <span id="tabLabelWarroom"></span>
+          <span id="tabLabelAnalytics"></span>
         </div>
       </section>
 
@@ -3028,6 +3082,7 @@
     let currentLang = 'en';
     let isDarkMode = false;
     let soundEnabled = true;
+    let zenModeActive = false;
     let activeTab = 'matrix';
 
     // ================= LOCAL-MIDNIGHT CALENDAR & TARGET DATE ENGINE (ZERO UTC SHIFT) =================
@@ -3121,6 +3176,7 @@
     let chartDoughnut = null;
     let chartRadar = null;
     let chartWeekly = null;
+    let chartMocks = null;
 
     // SAFE DOM HELPER TO PREVENT NULL CRASHES
     function safeText(id, val) {
@@ -3170,69 +3226,6 @@
       }, 3000);
     }
 
-    function ensureNormalizedTargetSchedule() {
-      const todayMid = getLocalTodayMidnight();
-      let targetMid = parseLocalMidnight(targetExamDate);
-      if (!targetMid) {
-        const fallbackDays = targetExamDays > 0 ? targetExamDays : 30;
-        targetMid = addLocalDays(todayMid, fallbackDays);
-        targetExamDate = formatLocalYYYYMMDD(targetMid);
-        localStorage.setItem('st_target_exam_date', targetExamDate);
-      }
-      if (!planStartDateStr || !parseLocalMidnight(planStartDateStr)) {
-        planStartDateStr = formatLocalYYYYMMDD(todayMid);
-        localStorage.setItem('st_plan_start_date', planStartDateStr);
-      }
-    }
-
-    function getPlanTimelineInfo() {
-      ensureNormalizedTargetSchedule();
-      const todayMid = getLocalTodayMidnight();
-      const startMid = parseLocalMidnight(planStartDateStr) || todayMid;
-      const targetMid = parseLocalMidnight(targetExamDate) || addLocalDays(todayMid, 30);
-
-      const remainingDays = Math.max(0, diffLocalCalendarDays(todayMid, targetMid));
-      const elapsedDays = Math.max(0, diffLocalCalendarDays(startMid, todayMid));
-      const totalSpan = Math.max(1, diffLocalCalendarDays(startMid, targetMid) + 1);
-      const totalDays = Math.min(365, Math.max(1, totalSpan));
-      const activeDayNum = Math.min(totalDays, Math.max(1, elapsedDays + 1));
-
-      return {
-        todayMid,
-        startMid,
-        targetMid,
-        remainingDays,
-        totalDays,
-        activeDayNum
-      };
-    }
-
-    function getActivePlanDayIndex() {
-      return getPlanTimelineInfo().activeDayNum;
-    }
-
-    function setupLiveCalendarRolloverWatcher() {
-      function checkRollover() {
-        const now = new Date();
-        const todayStr = formatLocalYYYYMMDD(now);
-        if (todayStr !== lastObservedLocalDateStr) {
-          lastObservedLocalDateStr = todayStr;
-          currentYear = now.getFullYear();
-          currentMonth = now.getMonth();
-          mobileActiveDay = now.getDate();
-          updateExamDisplayInfo();
-          startExamCountdown();
-          renderAllComponents();
-          refreshMetricsAndCharts();
-        }
-      }
-      setInterval(checkRollover, 30000);
-      window.addEventListener('focus', checkRollover);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) checkRollover();
-      });
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       try {
         if ('scrollRestoration' in history) {
@@ -3246,7 +3239,8 @@
         updateStaticTexts();
         loadActiveMonthState();
         loadVaultState();
-
+        
+        // Provide starter subjects if initial boot so UI is never blank or broken
         if (!appState.items || appState.items.length === 0) {
           appState.items = [
             { id: 'def_1', name: 'General Studies & Polity', cat: 'GS', icon: '🏛️', goal: 26, hours: 2 },
@@ -3257,12 +3251,6 @@
           persistAppState();
         }
 
-        if (!targetExamName) {
-          targetExamName = 'UPSC Civil Services';
-          localStorage.setItem('st_target_exam_name', targetExamName);
-        }
-        ensureNormalizedTargetSchedule();
-
         renderAllComponents();
         initializeCharts();
         refreshMetricsAndCharts();
@@ -3270,121 +3258,106 @@
         updateStudentNameDisplay();
         updateXpAndTrophiesUI();
         initDailyRewardsEngine();
+
+        if (!targetExamName) {
+          targetExamName = 'UPSC Civil Services';
+          localStorage.setItem('st_target_exam_name', targetExamName);
+        }
+        ensureNormalizedTargetSchedule();
+
         updateExamDisplayInfo();
         startExamCountdown();
         setupLiveCalendarRolloverWatcher();
+        renderAllComponents();
+        refreshMetricsAndCharts();
         window.scrollTo(0, 0);
       } catch (err) {
-        // Safe initialization guard
+        console.error('Boot error caught safely:', err);
       }
     });
 
-    function triggerSyncNow() {
-      try {
-        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
-          window.SmartStudyFirebaseAuth.syncNow();
+    function ensureNormalizedTargetSchedule() {
+      const todayMid = getLocalTodayMidnight();
+      const todayStr = formatLocalYYYYMMDD(todayMid);
+
+      if (!planStartDateStr || !parseLocalMidnight(planStartDateStr)) {
+        planStartDateStr = todayStr;
+        localStorage.setItem('st_plan_start_date', planStartDateStr);
+      }
+
+      const parsedTarget = parseLocalMidnight(targetExamDate);
+      if (parsedTarget) {
+        targetExamDate = formatLocalYYYYMMDD(parsedTarget);
+        const rem = Math.max(0, diffLocalCalendarDays(todayMid, parsedTarget));
+        if (!targetExamDays || targetExamDays <= 0) {
+          targetExamDays = Math.max(1, rem || 1);
         }
-      } catch (e) {}
+      } else {
+        const daysToUse = (targetExamDays && targetExamDays > 0) ? targetExamDays : 30;
+        targetExamDays = daysToUse;
+        targetExamDate = formatLocalYYYYMMDD(addLocalDays(todayMid, daysToUse));
+      }
+
+      localStorage.setItem('st_target_exam_date', targetExamDate);
+      localStorage.setItem('st_target_exam_days', String(targetExamDays));
     }
 
-    function quickAddSubjectFromMatrix() {
-      try {
-        const inp = document.getElementById('inputQuickMatrixSubject');
-        const name = (inp ? inp.value : '').trim();
-        if (!name) {
-          showInAppToast('Enter a subject name first.', '⚠️');
-          return;
-        }
-        const timeline = getPlanTimelineInfo();
-        const defaultGoal = Math.max(1, Math.min(365, timeline.totalDays || 25));
-        const newItem = {
-          id: 'study_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-          name,
-          cat: 'General Prep',
-          icon: '📚',
-          goal: defaultGoal,
-          hours: 2
-        };
-        if (!Array.isArray(appState.items)) appState.items = [];
-        appState.items.push(newItem);
-        if (!appState.checks) appState.checks = {};
-        appState.checks[newItem.id] = {};
-        if (inp) inp.value = '';
-        persistAppState();
-        renderAllComponents();
-        refreshMetricsAndCharts();
-        triggerSyncNow();
-        playHapticPop(700, 'sine', 0.12);
-        showInAppToast(`✅ "${name}" added!`, '🎯');
-      } catch (e) {}
+    function setupLiveCalendarRolloverWatcher() {
+      function checkCalendarRollover() {
+        try {
+          const now = new Date();
+          const nowStr = formatLocalYYYYMMDD(now);
+          if (nowStr !== lastObservedLocalDateStr) {
+            lastObservedLocalDateStr = nowStr;
+            currentYear = now.getFullYear();
+            currentMonth = now.getMonth();
+            mobileActiveDay = now.getDate();
+            updateExamDisplayInfo();
+            renderAllComponents();
+            refreshMetricsAndCharts();
+            if (typeof showInAppToast === 'function') {
+              showInAppToast(`📅 Live date updated to ${now.getDate()} ${MONTH_NAMES[currentLang][now.getMonth()]}!`, '✨');
+            }
+          }
+        } catch (e) {}
+      }
+
+      setInterval(checkCalendarRollover, 15000);
+      window.addEventListener('focus', checkCalendarRollover);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkCalendarRollover();
+      });
     }
 
-    function quickDeleteSubjectFromMatrix(itemId) {
-      try {
-        if (!appState || !Array.isArray(appState.items)) return;
-        const target = appState.items.find(it => String(it.id) === String(itemId));
-        if (!target) return;
-        appState.items = appState.items.filter(it => String(it.id) !== String(itemId));
-        if (appState.checks && appState.checks[itemId]) delete appState.checks[itemId];
-        if (appState.microTopics && appState.microTopics[itemId]) delete appState.microTopics[itemId];
-        persistAppState();
-        renderAllComponents();
-        refreshMetricsAndCharts();
-        triggerSyncNow();
-        playHapticPop(360, 'sine', 0.08);
-        showInAppToast(`Deleted "${target.name}".`, '🗑️');
-      } catch (e) {}
+    function getPlanTimelineInfo() {
+      const todayMid = getLocalTodayMidnight();
+      const targetMid = parseLocalMidnight(targetExamDate) || addLocalDays(todayMid, Math.max(1, targetExamDays || 30));
+      let startMid = parseLocalMidnight(planStartDateStr) || todayMid;
+      if (startMid.getTime() > todayMid.getTime()) {
+        startMid = todayMid;
+      }
+
+      const remainingDays = Math.max(0, diffLocalCalendarDays(todayMid, targetMid));
+      const elapsedDays = Math.max(0, diffLocalCalendarDays(startMid, todayMid));
+      const computedSpan = Math.max(1, diffLocalCalendarDays(startMid, targetMid) + 1);
+      const totalDays = Math.min(365, Math.max(computedSpan, (targetExamDays && targetExamDays > 0) ? targetExamDays : computedSpan));
+      const activeDayNum = Math.min(totalDays, Math.max(1, elapsedDays + 1));
+
+      return {
+        todayMid,
+        targetMid,
+        startMid,
+        remainingDays,
+        totalDays,
+        activeDayNum
+      };
     }
 
-    function quickAddSpacedRevisionLog() {
-      try {
-        const subSel = document.getElementById('selectQuickSpacedSubject');
-        const topInp = document.getElementById('inputQuickSpacedTopic');
-        const pageInp = document.getElementById('inputQuickSpacedPages');
-
-        const topic = (topInp ? topInp.value : '').trim();
-        if (!topic) {
-          showInAppToast('Please enter a topic name.', '⚠️');
-          return;
-        }
-        const selectedId = subSel ? subSel.value : '';
-        const item = (appState.items || []).find(x => String(x.id) === String(selectedId));
-        const pageRange = (pageInp ? pageInp.value : '').trim() || 'Revision Notes';
-        const todayStr = formatLocalYYYYMMDD(new Date());
-
-        const newLog = {
-          id: 'spaced_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-          itemId: item ? item.id : 'general',
-          subjectName: item ? item.name : 'General Studies',
-          subjectIcon: item ? (item.icon || '📖') : '📖',
-          topic: topic,
-          pageRange: pageRange,
-          totalPages: '1',
-          keyNotes: '',
-          studiedDate: todayStr,
-          dayLogged: getActivePlanDayIndex(),
-          rev1Date: todayStr,
-          rev1Done: true,
-          rev7Date: formatLocalYYYYMMDD(addLocalDays(new Date(), 7)),
-          rev7Done: false,
-          rev30Date: formatLocalYYYYMMDD(addLocalDays(new Date(), 30)),
-          rev30Done: false
-        };
-
-        if (!Array.isArray(appState.spacedLogs)) appState.spacedLogs = [];
-        appState.spacedLogs.unshift(newLog);
-        if (topInp) topInp.value = '';
-        if (pageInp) pageInp.value = '';
-
-        persistAppState();
-        renderSpacedHubTable();
-        renderSpacedRepetitionSuperAlert();
-        triggerSyncNow();
-        playHapticPop(680, 'sine', 0.12);
-        showInAppToast(`✅ Added "${topic}" to 1-7-30 Revision Hub!`, '🔁');
-      } catch (e) {}
+    function getActivePlanDayIndex() {
+      return getPlanTimelineInfo().activeDayNum;
     }
 
+    // ================= MOBILE DAYS CAROUSEL & CARDS =================
     function renderMobileDaysCarousel() {
       const container = document.getElementById('mobileDaysContainer');
       if (!container) return;
@@ -3403,12 +3376,12 @@
 
         if (isToday) {
           html += `
-            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[64px] h-[92px] py-2 px-1.5 rounded-2xl text-center select-none bg-gradient-to-b from-sky-500 via-blue-600 to-indigo-600 text-white font-black transition-all relative st-live-tile ring-2 ring-sky-300 shadow-lg shadow-sky-500/40" title="Day ${day} (${calDateNum} ${calMonShort})">
+            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[64px] h-[94px] py-2 px-1.5 rounded-2xl text-center select-none bg-gradient-to-b from-sky-500 via-blue-600 to-indigo-600 text-white font-black transition-all relative st-live-tile ring-2 ring-sky-300 shadow-lg shadow-sky-500/40" title="Day ${day} (${calDateNum} ${calMonShort})">
               <span class="text-[9.5px] uppercase tracking-wider font-extrabold opacity-95 block drop-shadow-sm">${dayStr} • D${day}</span>
-              <span class="text-sm font-mono font-black leading-none block my-auto drop-shadow">${calDateNum} ${calMonShort}</span>
+              <span class="text-xl font-mono font-black leading-none block my-auto drop-shadow">${calDateNum} ${calMonShort}</span>
               <div class="px-2 py-0.5 rounded-full bg-white/20 border border-white/40 uppercase shadow-sm block st-live-badge flex items-center justify-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span>
-                <span class="text-[8px] font-mono tracking-wider font-black">LIVE</span>
+                <span class="text-[8.5px] font-mono tracking-wider font-black">LIVE</span>
               </div>
             </div>
           `;
@@ -3432,6 +3405,7 @@
       }
       container.innerHTML = html;
 
+      // Horizontally scroll the day carousel only, without moving the page vertically
       setTimeout(() => {
         const activeTile = container.querySelector('.ring-sky-300');
         if (activeTile) {
@@ -3464,7 +3438,7 @@
           <div class="p-6 text-center st-glass rounded-2xl border border-dashed border-[var(--st-border)] space-y-2">
             <span class="text-3xl block">📚</span>
             <p class="font-bold text-xs text-[var(--st-text-head)]">No exam subjects found</p>
-            <p class="text-[11px] text-[var(--st-text-muted)]">Use the quick-add box above or Menu ➔ Add Subject.</p>
+            <p class="text-[11px] text-[var(--st-text-muted)]">Tap the <b>+</b> button above to add a subject or reset filters.</p>
           </div>
         `;
         return;
@@ -3478,17 +3452,20 @@
         const hoursPerDay = item.hours || 2;
         const pct = Math.min(100, Math.round((doneDays / goal) * 100));
 
+        // Chapters count & breakdown for this subject
         const chapters = (appState.microTopics && appState.microTopics[item.id]) || [];
         const chTotal = chapters.length;
         const chDone = chapters.filter(c => c.done).length;
 
+        // Total hours left to target
         const hoursDone = (doneDays * hoursPerDay).toFixed(1);
         const totalTargetHours = (goal * hoursPerDay).toFixed(1);
 
         return `
           <div class="st-glass p-3.5 rounded-2xl flex flex-col gap-2.5 shadow-sm border border-[var(--st-border)] hover:border-sky-500/40 transition-all duration-200">
             
-            <div class="flex items-center justify-between gap-2.5">
+            <!-- Top Row: Icon, Subject Title, Target Duration & Checkbox -->
+            <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 truncate flex-1 cursor-pointer group" onclick="openTopicModal('${item.id}')" title="Click to view chapters & revision logs">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500/10 via-blue-500/10 to-indigo-500/10 border border-sky-500/20 flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform shadow-inner">
                   ${item.icon || '📌'}
@@ -3498,6 +3475,7 @@
                     <span class="text-[9px] uppercase tracking-wider font-extrabold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-1.5 py-0.2 rounded-md font-mono">
                       ${item.cat || 'General'}
                     </span>
+                    <!-- Kitni der padhna he (Daily Duration Badge) -->
                     <span class="text-[9.5px] font-mono font-black text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.2 rounded-md border border-amber-500/20 flex items-center gap-1">
                       <span>⏱️</span> <span>${hoursPerDay}h / day</span>
                     </span>
@@ -3508,21 +3486,21 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button type="button" onclick="quickDeleteSubjectFromMatrix('${item.id}')" class="w-9 h-9 rounded-xl st-subtle text-slate-400 hover:text-rose-500 hover:border-rose-500/30 active:scale-90 transition-all flex items-center justify-center text-xs" title="Delete Subject">
-                  🗑️
-                </button>
-                <input type="checkbox" class="st-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}', ${realToday}, this.checked)">
-              </div>
+              <!-- Big Tactile Checkbox -->
+              <input type="checkbox" class="st-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}', ${realToday}, this.checked)">
             </div>
 
+            <!-- Middle Row: Interactive Chapters Preview & Goal Stats -->
             <div class="pt-2 border-t border-[var(--st-border)] flex items-center justify-between text-[10.5px] font-mono">
+              
+              <!-- Saved Chapters Trigger & Status -->
               <button type="button" onclick="openTopicModal('${item.id}')" class="flex items-center gap-1.5 px-2 py-1 rounded-xl st-subtle hover:bg-sky-500/10 hover:border-sky-500/30 active:scale-95 transition-all text-[var(--st-text-head)]">
                 <span class="text-xs">📑</span>
                 <span class="font-bold text-[10px]">${chTotal > 0 ? `${chDone}/${chTotal} Chapters` : '+ Add Chapters'}</span>
                 <span class="text-[8.5px] text-sky-500 font-extrabold">➔</span>
               </button>
 
+              <!-- Progress & Hours Done -->
               <div class="flex items-center gap-2 text-[var(--st-text-muted)] text-[10px]">
                 <span>${doneDays}/${goal}d</span>
                 <span>•</span>
@@ -3532,6 +3510,7 @@
               </div>
             </div>
 
+            <!-- Bottom Mini Progress Bar -->
             <div class="w-full bg-slate-200 dark:bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
               <div class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
             </div>
@@ -3711,15 +3690,7 @@
 
     function updateStudentNameDisplay() {
       const el = document.getElementById('displayHeaderStudentName');
-      if (el) el.textContent = (studentName || 'Aspirant').trim();
-    }
-
-    function formatDisplayTitleCase(str) {
-      return String(str || '')
-        .trim()
-        .replace(/\b([a-z])([a-z]*)/gi, function (_, first, rest) {
-          return first.toUpperCase() + rest.toLowerCase();
-        });
+      if (el) el.textContent = studentName || 'Aspirant';
     }
 
     function toggleAppTheme() {
@@ -3781,9 +3752,6 @@
       activeTab = tabId;
       playHapticPop(520, 'sine', 0.05);
 
-      const ACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
-      const INACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
-
       const tabs = ['matrix', 'spacedhub', 'feynman', 'analytics'];
       tabs.forEach(t => {
         const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
@@ -3792,14 +3760,12 @@
         if (t === tabId) {
           if (content) content.classList.remove('hidden');
           if (navBtn) {
-            navBtn.className = ACTIVE_NAV_CLASS;
-            navBtn.setAttribute('aria-current', 'page');
+            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
           }
         } else {
           if (content) content.classList.add('hidden');
           if (navBtn) {
-            navBtn.className = INACTIVE_NAV_CLASS;
-            navBtn.removeAttribute('aria-current');
+            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
           }
         }
       });
@@ -3825,33 +3791,18 @@
 
     function populateSpacedHubSubjectFilter() {
       const select = document.getElementById('selectSpacedFilterSubject');
-      const quickSelect = document.getElementById('selectQuickSpacedSubject');
-      if (select) {
-        const curVal = select.value || 'all';
-        select.innerHTML = '<option value="all">🌐 All Subjects</option>';
-        if (appState.items && appState.items.length > 0) {
-          appState.items.forEach(it => {
-            const opt = document.createElement('option');
-            opt.value = it.id;
-            opt.textContent = `${it.icon || '📖'} ${it.name}`;
-            select.appendChild(opt);
-          });
-        }
-        select.value = curVal;
+      if (!select) return;
+      const curVal = select.value || 'all';
+      select.innerHTML = '<option value="all">🌐 All Subjects</option>';
+      if (appState.items && appState.items.length > 0) {
+        appState.items.forEach(it => {
+          const opt = document.createElement('option');
+          opt.value = it.id;
+          opt.textContent = `${it.icon || '📖'} ${it.name}`;
+          select.appendChild(opt);
+        });
       }
-      if (quickSelect) {
-        quickSelect.innerHTML = '';
-        if (appState.items && appState.items.length > 0) {
-          appState.items.forEach(it => {
-            const opt = document.createElement('option');
-            opt.value = it.id;
-            opt.textContent = `${it.icon || '📖'} ${it.name}`;
-            quickSelect.appendChild(opt);
-          });
-        } else {
-          quickSelect.innerHTML = '<option value="general">📖 General Studies</option>';
-        }
-      }
+      select.value = curVal;
     }
 
     function renderSpacedHubTable() {
@@ -4019,7 +3970,6 @@
       persistAppState();
       renderSpacedHubTable();
       renderSpacedRepetitionSuperAlert();
-      triggerSyncNow();
       playHapticPop(350, 'sine', 0.05);
       showInAppToast('1-7-30 log removed.', '🗑️');
     }
@@ -4318,17 +4268,6 @@
       appState.feynmanCards = appState.feynmanCards.filter(c => c.id !== id);
       persistAppState();
       renderFeynmanCardsList();
-      triggerSyncNow();
-      playHapticPop(360, 'sine', 0.05);
-      showInAppToast('Recall card deleted.', '🗑️');
-    }
-
-    function clearAllFeynmanCards() {
-      appState.feynmanCards = [];
-      persistAppState();
-      renderFeynmanCardsList();
-      triggerSyncNow();
-      showInAppToast('All recall cards cleared.', '🗑️');
     }
 
     function clearAllFeynmanCards() {
@@ -5566,6 +5505,7 @@
       if (chartDoughnut) chartDoughnut.destroy();
       if (chartRadar) chartRadar.destroy();
       if (chartWeekly) chartWeekly.destroy();
+      if (chartMocks) chartMocks.destroy();
     }
 
     function initializeCharts() {
@@ -6617,20 +6557,22 @@
 
       function activateTab() {
         try {
-          const INACTIVE_NAV_CLASS = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
           const allTabs = ['matrix', 'spacedhub', 'focus', 'mocks', 'feynman', 'warroom', 'analytics'];
           allTabs.forEach(t => {
             const el = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
             const btn = document.getElementById(`navBtn_${t}`);
             if (el) el.classList.add('hidden');
             if (btn) {
-              btn.className = INACTIVE_NAV_CLASS;
-              btn.removeAttribute('aria-current');
+              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
             }
           });
 
           const targetSection = document.getElementById('tabContentExamtracker');
+          const targetBtn = document.getElementById('navBtn_examtracker');
           if (targetSection) targetSection.classList.remove('hidden');
+          if (targetBtn) {
+            targetBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+          }
           if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
             window.SmartStudyMenu.syncActiveSection('examtracker');
           }
@@ -6644,7 +6586,11 @@
           const origSwitchTab = window.switchTab;
           window.switchTab = function (tabId) {
             const sec = document.getElementById('tabContentExamtracker');
+            const btn = document.getElementById('navBtn_examtracker');
             if (sec) sec.classList.add('hidden');
+            if (btn) {
+              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+            }
             return origSwitchTab.apply(this, arguments);
           };
           window.switchTab.__examTrackerWrapped = true;
@@ -7951,11 +7897,10 @@
           const p = (currentUserRecord && currentUserRecord.profile) ? currentUserRecord.profile : {};
           const displayName = p.fullName || localStorage.getItem('st_student_name') || 'Aspirant';
           const email = p.email || 'Offline Local Mode';
-          const formattedCity = p.cityState ? (typeof formatDisplayTitleCase === 'function' ? formatDisplayTitleCase(p.cityState) : p.cityState) : '';
           const examTitle = p.examStage ? `${p.examName || 'Exam'} (${p.examStage})` : (p.examName || localStorage.getItem('st_target_exam_name') || 'UPSC CSE');
           const moreSummary = [
             p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : '',
-            formattedCity,
+            p.cityState || '',
             p.optionalSubjects || ''
           ].filter(Boolean).join(' • ') || (p.dreamGoal || 'Target Active');
 
@@ -7965,7 +7910,7 @@
           setEl('menuProfileEmail', email);
           setEl('menuProfileExam', examTitle);
           setEl('menuProfileMoreInfo', moreSummary);
-          setEl('liveCardUserBatch', [formattedCity, p.optionalSubjects, p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : ''].filter(Boolean).join(' • ') || examTitle);
+          setEl('liveCardUserBatch', [p.cityState, p.optionalSubjects, p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : ''].filter(Boolean).join(' • ') || examTitle);
           setEl('liveCardUserBio', p.bioNotes || p.dreamGoal || 'Tap Menu ➔ Edit Profile to update mobile, city, batch & strategy notes.');
         } catch (e) {}
       }
