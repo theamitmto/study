@@ -907,6 +907,18 @@
             <button type="button" onclick="clearSubjectSearch()" id="btnClearSearch" class="hidden absolute right-3 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 text-[10px] text-slate-600 dark:text-slate-300 items-center justify-center hover:opacity-80 transition-opacity">✕</button>
           </div>
 
+          <!-- Quick Inline Add Subject Bar (Instant Matrix Add) -->
+          <div class="st-glass p-2.5 rounded-2xl border border-sky-500/25 bg-sky-500/5 flex items-center gap-2">
+            <span class="text-base pl-1 flex-shrink-0">➕</span>
+            <input type="text" id="inputQuickInlineSubject" placeholder="Quick add subject to Matrix..." class="w-full bg-transparent text-xs font-bold text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddInlineSubject();}">
+            <button type="button" onclick="quickAddInlineSubject()" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-[11px] shadow-sm active:scale-95 transition-all flex-shrink-0">
+              Add +
+            </button>
+            <button type="button" onclick="openSubjectModal()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl st-subtle border border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-[11px] active:scale-95 transition-all flex-shrink-0" title="Full Subject Options">
+              ⚙️
+            </button>
+          </div>
+
           <!-- Live Today Target Strip with Digital Date Capsule -->
           <div class="flex items-center justify-between px-1 pt-1">
             <div class="flex items-center gap-2">
@@ -1138,301 +1150,33 @@
           </div>
 
           <!-- Subject Filter Bar -->
-          <div class="relative">
-            <select id="selectSpacedFilterSubject" onchange="renderSpacedHubTable()" class="w-full pl-3.5 pr-8 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-inner appearance-none cursor-pointer">
-              <option value="all">🌐 All Subjects</option>
-            </select>
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--st-text-muted)]">▼</span>
-          </div>
-
-        </div>
-
-        <!-- Mobile Card-based 1-7-30 Ledger List -->
-        <div class="space-y-3" id="mobileSpacedCardsList"></div>
-
-        <!-- Hidden table to preserve renderSpacedHubTable DOM references -->
-      <table class="hidden"><tbody id="spacedHubTableBody"></tbody></table>
-    </section>
-
-      <!-- ================= TAB 5: FEYNMAN ACTIVE RECALL PRIME EXECUTIVE ================= -->
-      <section id="tabContentFeynman" class="hidden space-y-4">
-        
-        <!-- PRIME EXECUTIVE ACTIVE RECALL CONSOLE -->
-        <div class="relative overflow-hidden st-glass rounded-3xl p-5 space-y-4 border border-amber-500/25 shadow-2xl bg-gradient-to-br from-white/95 via-amber-50/25 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-amber-950/25">
-          
-          <!-- Ambient Radial Glow Accent Orbs -->
-          <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-tr from-amber-400/20 to-orange-500/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-gradient-to-tr from-indigo-500/15 to-emerald-500/15 blur-2xl pointer-events-none"></div>
-
-          <!-- Header: 3D Squircle Badge, Identity & Live Radar Pulse -->
-          <div class="flex items-center justify-between pb-3 border-b border-[var(--st-border)] relative">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative flex-shrink-0">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-amber-500 to-orange-500 flex items-center justify-center text-white text-xl font-black shadow-md shadow-amber-500/25 ring-2 ring-amber-400/25">
-                  💡
-                </div>
-                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-                </span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[9px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md font-mono border border-amber-500/20">
-                    Feynman Cognitive Protocol
-                  </span>
-                </div>
-                <h3 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate mt-0.5">
-                  Richard Feynman Active Recall
-                </h3>
-                <p class="text-[10px] text-[var(--st-text-muted)] truncate mt-0.5">
-                  Explain like you're teaching a 12-year-old to expose hidden gaps
-                </p>
-              </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <select id="selectSpacedFilterSubject" onchange="renderSpacedHubTable()" class="w-full pl-3.5 pr-8 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-inner appearance-none cursor-pointer">
+                <option value="all">🌐 All Subjects</option>
+              </select>
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--st-text-muted)]">▼</span>
             </div>
-
-            <span id="feynmanCardCount" class="text-xs font-mono font-black text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 shadow-sm flex-shrink-0">
-              0 Cards
-            </span>
-          </div>
-
-          <!-- Voice Recall Memo Pod (Audio Simulator) -->
-          <div class="p-3.5 rounded-2xl st-subtle border border-indigo-500/25 bg-gradient-to-r from-indigo-500/10 via-indigo-500/5 to-transparent flex items-center justify-between gap-3 text-xs shadow-sm">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-base text-indigo-500 flex-shrink-0">
-                🎙️
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-extrabold text-[var(--st-text-head)] block text-[11px] uppercase tracking-wider">Voice Recall Memo</span>
-                  <span class="text-[8px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-500">AUDIO</span>
-                </div>
-                <span class="text-[10px] text-[var(--st-text-muted)] block truncate mt-0.5" id="lblAudioMemoStatus">
-                  Speak aloud to explain & test yourself
-                </span>
-              </div>
-            </div>
-
-            <button type="button" onclick="toggleVoiceRecallSimulator()" id="btnVoiceMemoTrigger" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-black text-xs shadow-md shadow-indigo-500/20 active:scale-95 hover:brightness-110 transition-all flex items-center gap-1.5 flex-shrink-0">
-              <span>🎙️</span> <span>Record</span>
+            <button type="button" onclick="toggleQuickAddRevisionBox()" class="min-h-[42px] px-3.5 py-2 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-md active:scale-95 transition-all flex-shrink-0">
+              + Add Log
             </button>
           </div>
 
-          <!-- Interactive Input Form -->
-          <div class="space-y-3 pt-0.5">
-            <!-- Subject Picker -->
-            <div class="space-y-1">
-              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] flex items-center justify-between">
-                <span>Target Subject</span>
-                <span class="text-amber-500 font-mono font-bold">*Context</span>
-              </label>
-              <div class="relative">
-                <select id="selectFeynmanSubject" class="w-full pl-3.5 pr-8 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-inner appearance-none cursor-pointer"></select>
-                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--st-text-muted)]">▼</span>
-              </div>
-            </div>
-
-            <!-- Challenging Topic Input -->
-            <div class="space-y-1">
-              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] flex items-center justify-between">
-                <span>Challenging Topic</span>
-                <span class="text-amber-500 font-mono font-bold">*Required</span>
-              </label>
-              <div class="relative flex items-center group">
-                <span class="absolute left-3.5 text-base pointer-events-none group-focus-within:scale-110 transition-transform">🎯</span>
-                <input type="text" id="inputFeynmanTopic" placeholder="Challenging Topic (e.g., Article 21 / Bayes Theorem)" class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none border border-[var(--st-border)] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-inner transition-all">
-              </div>
-            </div>
-
-            <!-- Plain-English Explanation Textarea -->
-            <div class="space-y-1">
-              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] flex items-center justify-between">
-                <span>Simple Explanation (No Jargon)</span>
-                <span class="text-[9px] text-[var(--st-text-muted)]">Explain in 3-4 sentences</span>
-              </label>
-              <div class="relative">
-                <textarea id="inputFeynmanExplanation" rows="3" placeholder="Close your book and explain in simple terms in 3-4 sentences without jargon..." class="w-full p-3 rounded-2xl st-subtle text-xs font-medium text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none border border-[var(--st-border)] focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-inner resize-none transition-all"></textarea>
-              </div>
-            </div>
-
-            <!-- Clarity Mastery Stepper & Save Action -->
-            <div class="flex items-center justify-between gap-2.5 pt-1 border-t border-[var(--st-border)]">
-              <div>
-                <span class="text-[9.5px] uppercase font-black tracking-wider text-[var(--st-text-muted)] block mb-1">Clarity Score:</span>
-                <div class="flex items-center gap-1.5 font-mono font-bold text-xs" id="clarityScorePills">
-                  <button type="button" onclick="setRecallClarity(1)" class="w-7 h-7 rounded-xl st-subtle text-rose-500 hover:scale-105 active:scale-95 transition-all text-xs font-black shadow-sm">1</button>
-                  <button type="button" onclick="setRecallClarity(2)" class="w-7 h-7 rounded-xl st-subtle text-amber-500 hover:scale-105 active:scale-95 transition-all text-xs font-black shadow-sm">2</button>
-                  <button type="button" onclick="setRecallClarity(3)" class="w-7 h-7 rounded-xl st-subtle text-sky-500 hover:scale-105 active:scale-95 transition-all text-xs font-black shadow-sm">3</button>
-                  <button type="button" onclick="setRecallClarity(4)" class="w-7 h-7 rounded-xl st-subtle text-emerald-500 hover:scale-105 active:scale-95 transition-all text-xs font-black shadow-sm">4</button>
-                  <button type="button" onclick="setRecallClarity(5)" class="w-7 h-7 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white font-black text-xs shadow-md shadow-emerald-500/30 scale-105 ring-2 ring-emerald-400/30">5</button>
-                </div>
-              </div>
-
-              <button type="button" onclick="saveFeynmanRecallEntry()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-black text-xs shadow-lg shadow-sky-500/30 active:scale-95 hover:brightness-110 transition-all flex items-center gap-1.5 flex-shrink-0">
-                <span>Save Card</span>
-                <span>+</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MASTERED FEYNMAN CARDS ARCHIVE -->
-        <div class="relative overflow-hidden st-glass p-5 rounded-3xl space-y-3.5 border border-amber-500/20 shadow-xl bg-gradient-to-br from-white/95 via-amber-50/15 to-transparent dark:from-slate-900/95 dark:via-slate-900/90 dark:to-amber-950/20">
-          <div class="flex items-center justify-between pb-2 border-b border-[var(--st-border)]">
-            <div class="flex items-center gap-2">
-              <span class="text-base">🏆</span>
-              <h4 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)]">Mastered Feynman Cards</h4>
-            </div>
-            <button type="button" onclick="clearAllFeynmanCards()" class="text-rose-500 hover:text-rose-600 font-bold text-xs hover:underline active:scale-95 transition-all">Clear All</button>
-          </div>
-          
-          <div class="overflow-y-auto no-scrollbar max-h-80 space-y-3" id="feynmanCardsContainer"></div>
-        </div>
-      </section>
-
-      <!-- ================= TAB 7: ANALYTICS & CHARTS ================= -->
-      <section id="tabContentAnalytics" class="hidden space-y-4">
-        
-        <!-- PRIME EXECUTIVE ANALYTICS COMMAND BANNER -->
-        <div class="relative overflow-hidden rounded-3xl st-glass border border-sky-500/25 p-5 shadow-2xl space-y-3 bg-gradient-to-br from-white/95 via-sky-50/30 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
-          <!-- Ambient Decorative Radial Glow Spheres -->
-          <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-gradient-to-tr from-indigo-500/15 to-emerald-500/15 blur-2xl pointer-events-none"></div>
-
-          <div class="flex items-center justify-between pb-3 border-b border-[var(--st-border)] relative">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative flex-shrink-0">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl font-black shadow-md shadow-sky-500/25 ring-2 ring-sky-400/20">
-                  📊
-                </div>
-                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[9px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-md font-mono border border-sky-500/20">
-                    Neural Performance Intelligence
-                  </span>
-                </div>
-                <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate mt-0.5" id="analyticsHeading">
-                  Deep Study Analytics & Visual Insights
-                </h2>
-                <p class="text-[10px] text-[var(--st-text-muted)] truncate mt-0.5" id="analyticsSubheading">
-                  Multi-dimensional velocity curves, hours allocation, and syllabus mastery
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl st-subtle border border-sky-500/25 bg-sky-500/5 shadow-sm flex-shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
-              <span class="text-[10px] font-mono font-black text-sky-600 dark:text-sky-400 whitespace-nowrap">
-                Live Engine
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW: INTERACTIVE DAY FILTER & COMPARATIVE INTELLIGENCE DOCK -->
-        <div class="relative overflow-hidden st-glass p-4 rounded-3xl space-y-3.5 border border-sky-500/25 shadow-xl bg-gradient-to-br from-white/95 via-sky-50/20 to-indigo-50/15 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/20">
-          
-          <!-- Filter Header & Mode Selector -->
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--st-border)]">
-            <div class="flex items-center gap-2">
-              <span class="text-base">📅</span>
-              <div>
-                <h3 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)]">Interactive Day Filter & Compare</h3>
-                <p class="text-[10px] text-[var(--st-text-muted)] font-medium">Filter charts by day range or compare any two specific days</p>
-              </div>
-            </div>
-            <span class="text-[9px] font-mono font-black text-sky-500 bg-sky-500/10 px-2 py-0.5 rounded-md border border-sky-500/20 flex-shrink-0">
-              DYNAMIC
-            </span>
-          </div>
-
-          <!-- Quick Range Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs font-bold" id="analyticsRangePillsContainer">
-            <button type="button" onclick="setChartDayRangeFilter('all')" id="btnFilterRange_all" class="px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white flex-shrink-0 text-[11px] font-extrabold shadow-md shadow-sky-500/25 border border-sky-400/30 active:scale-95 transition-all">
-              🌐 All Days
-            </button>
-            <button type="button" onclick="setChartDayRangeFilter('7d')" id="btnFilterRange_7d" class="px-3.5 py-1.5 rounded-2xl st-glass text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] flex-shrink-0 text-[11px] font-bold border border-[var(--st-border)] active:scale-95 transition-all">
-              ⚡ Last 7 Days
-            </button>
-            <button type="button" onclick="setChartDayRangeFilter('14d')" id="btnFilterRange_14d" class="px-3.5 py-1.5 rounded-2xl st-glass text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] flex-shrink-0 text-[11px] font-bold border border-[var(--st-border)] active:scale-95 transition-all">
-              📊 Last 14 Days
-            </button>
-            <button type="button" onclick="toggleCustomRangeControls()" id="btnFilterRange_custom" class="px-3.5 py-1.5 rounded-2xl st-glass text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] flex-shrink-0 text-[11px] font-bold border border-[var(--st-border)] active:scale-95 transition-all">
-              ⚙️ Custom Range
-            </button>
-          </div>
-
-          <!-- Custom Day Range Slider/Input (Hidden by default, toggled on demand) -->
-          <div id="wrapperCustomChartRange" class="hidden p-3 rounded-2xl st-subtle border border-sky-500/20 space-y-2 text-xs">
-            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-[var(--st-text-muted)]">
-              <span>SELECT DAY INTERVAL:</span>
-              <span id="lblCustomRangeDisplay" class="text-sky-500">Day 1 to Day 30</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 flex items-center gap-1.5">
-                <span class="text-[10px] font-mono text-[var(--st-text-muted)] font-bold">From:</span>
-                <input type="number" id="inputChartRangeStart" min="1" max="365" value="1" oninput="applyCustomChartRange()" class="w-full py-1.5 px-2 rounded-xl st-glass font-mono font-bold text-xs text-center text-sky-600 dark:text-sky-400 outline-none border border-[var(--st-border)]">
-              </div>
-              <span class="text-slate-400">➔</span>
-              <div class="flex-1 flex items-center gap-1.5">
-                <span class="text-[10px] font-mono text-[var(--st-text-muted)] font-bold">To:</span>
-                <input type="number" id="inputChartRangeEnd" min="1" max="365" value="30" oninput="applyCustomChartRange()" class="w-full py-1.5 px-2 rounded-xl st-glass font-mono font-bold text-xs text-center text-sky-600 dark:text-sky-400 outline-none border border-[var(--st-border)]">
-              </div>
-              <button type="button" onclick="applyCustomChartRange()" class="px-3 py-1.5 rounded-xl bg-sky-500 text-white font-bold text-[11px] active:scale-95 transition-all flex-shrink-0">
-                Apply
-              </button>
-            </div>
-          </div>
-
-          <!-- Dual Day Comparison HUD (Day A vs Day B) -->
-          <div class="p-3.5 rounded-2xl st-subtle border border-indigo-500/25 bg-gradient-to-r from-indigo-500/10 via-sky-500/5 to-transparent space-y-2.5">
+          <!-- Quick Add 1-7-30 Revision Log Form -->
+          <div id="quickAddRevisionFormBox" class="hidden p-3.5 rounded-2xl st-subtle border border-sky-500/25 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
-                <span>⚖️</span> <span>Day vs Day Comparative Analysis</span>
-              </span>
-              <span class="text-[9px] font-mono font-bold text-[var(--st-text-muted)]">A/B COMPARE</span>
+              <span class="text-[10px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400">New 1-7-30 Revision Entry</span>
+              <button type="button" onclick="toggleQuickAddRevisionBox()" class="text-xs text-[var(--st-text-muted)] hover:text-rose-500">✕</button>
             </div>
-
-            <!-- Selectors for Day A and Day B -->
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="p-2.5 rounded-xl st-glass border border-[var(--st-border)] space-y-1">
-                <label class="block text-[9.5px] font-bold uppercase text-[var(--st-text-muted)] flex items-center justify-between">
-                  <span>Day A (Base)</span>
-                  <span class="text-sky-500 font-mono">D1</span>
-                </label>
-                <select id="selectCompareDayA" onchange="runDayComparisonAnalysis()" class="w-full bg-transparent text-xs font-mono font-bold text-[var(--st-text-head)] outline-none cursor-pointer"></select>
-              </div>
-
-              <div class="p-2.5 rounded-xl st-glass border border-[var(--st-border)] space-y-1">
-                <label class="block text-[9.5px] font-bold uppercase text-[var(--st-text-muted)] flex items-center justify-between">
-                  <span>Day B (Target)</span>
-                  <span class="text-indigo-500 font-mono">D2</span>
-                </label>
-                <select id="selectCompareDayB" onchange="runDayComparisonAnalysis()" class="w-full bg-transparent text-xs font-mono font-bold text-[var(--st-text-head)] outline-none cursor-pointer"></select>
-              </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="selectQuickRevSubject" class="w-full px-3 py-2 rounded-xl st-glass text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]"></select>
+              <input type="text" id="inputQuickRevPages" placeholder="Page Range (e.g., Pg 12-28)" class="w-full px-3 py-2 rounded-xl st-glass text-xs font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
             </div>
-
-            <!-- Comparison Results Matrix -->
-            <div class="p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-[var(--st-border)] flex items-center justify-between text-xs font-mono">
-              <div class="text-left">
-                <span class="text-[9px] uppercase font-bold text-[var(--st-text-muted)] block" id="lblCompareDayATitle">Day A Output</span>
-                <span class="text-base font-black text-sky-600 dark:text-sky-400 block" id="lblCompareDayAVal">0.0h (0 Topics)</span>
-              </div>
-
-              <div class="text-center px-2">
-                <span class="text-xs font-black block" id="lblCompareDeltaBadge">0%</span>
-                <span class="text-[8.5px] text-[var(--st-text-muted)] block" id="lblCompareDeltaNote">No change</span>
-              </div>
-
-              <div class="text-right">
-                <span class="text-[9px] uppercase font-bold text-[var(--st-text-muted)] block" id="lblCompareDayBTitle">Day B Output</span>
-                <span class="text-base font-black text-indigo-500 block" id="lblCompareDayBVal">0.0h (0 Topics)</span>
-              </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="inputQuickRevTopic" placeholder="Topic studied (e.g., Directive Principles)..." class="flex-1 px-3 py-2 rounded-xl st-glass text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]" onkeydown="if(event.key==='Enter'){event.preventDefault();submitQuickSpacedRevisionLog();}">
+              <button type="button" onclick="submitQuickSpacedRevisionLog()" class="min-h-[38px] px-4 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs shadow-sm active:scale-95 transition-all flex-shrink-0">
+                Save +
+              </button>
             </div>
           </div>
 
@@ -3461,7 +3205,7 @@
           <div class="st-glass p-3.5 rounded-2xl flex flex-col gap-2.5 shadow-sm border border-[var(--st-border)] hover:border-sky-500/40 transition-all duration-200">
             
             <!-- Top Row: Icon, Subject Title, Target Duration & Checkbox -->
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-2.5">
               <div class="flex items-center gap-3 truncate flex-1 cursor-pointer group" onclick="openTopicModal('${item.id}')" title="Click to view chapters & revision logs">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500/10 via-blue-500/10 to-indigo-500/10 border border-sky-500/20 flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform shadow-inner">
                   ${item.icon || '📌'}
@@ -3482,27 +3226,12 @@
                 </div>
               </div>
 
-              <!-- Big Tactile Checkbox -->
-              <input type="checkbox" class="st-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}', ${realToday}, this.checked)">
-            </div>
-
-            <!-- Middle Row: Interactive Chapters Preview & Goal Stats -->
-            <div class="pt-2 border-t border-[var(--st-border)] flex items-center justify-between text-[10.5px] font-mono">
-              
-              <!-- Saved Chapters Trigger & Status -->
-              <button type="button" onclick="openTopicModal('${item.id}')" class="flex items-center gap-1.5 px-2 py-1 rounded-xl st-subtle hover:bg-sky-500/10 hover:border-sky-500/30 active:scale-95 transition-all text-[var(--st-text-head)]">
-                <span class="text-xs">📑</span>
-                <span class="font-bold text-[10px]">${chTotal > 0 ? `${chDone}/${chTotal} Chapters` : '+ Add Chapters'}</span>
-                <span class="text-[8.5px] text-sky-500 font-extrabold">➔</span>
-              </button>
-
-              <!-- Progress & Hours Done -->
-              <div class="flex items-center gap-2 text-[var(--st-text-muted)] text-[10px]">
-                <span>${doneDays}/${goal}d</span>
-                <span>•</span>
-                <span class="text-sky-500 font-bold">${hoursDone}/${totalTargetHours}h</span>
-                <span>•</span>
-                <span class="font-black ${pct >= 80 ? 'text-emerald-500' : 'text-sky-500'} bg-sky-500/10 px-1.5 py-0.2 rounded">${pct}%</span>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button type="button" onclick="deleteSingleSubject('${item.id}')" class="w-9 h-9 rounded-xl st-subtle border border-[var(--st-border)] text-slate-400 hover:text-rose-500 hover:border-rose-500/40 active:scale-90 transition-all flex items-center justify-center text-xs" title="Delete Subject">
+                  🗑️
+                </button>
+                <!-- Big Tactile Checkbox -->
+                <input type="checkbox" class="st-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}', ${realToday}, this.checked)">
               </div>
             </div>
 
@@ -3974,13 +3703,118 @@
     }
 
     function deleteSingleSpacedLog(logId) {
-      if (!appState.spacedLogs) return;
-      appState.spacedLogs = appState.spacedLogs.filter(l => l.id !== logId);
-      persistAppState();
-      renderSpacedHubTable();
-      renderSpacedRepetitionSuperAlert();
-      playHapticPop(350, 'sine', 0.05);
-      showInAppToast('1-7-30 log removed.', '🗑️');
+      try {
+        if (!appState || !Array.isArray(appState.spacedLogs)) return;
+        appState.spacedLogs = appState.spacedLogs.filter(l => String(l.id) !== String(logId));
+        persistAppState();
+        renderSpacedHubTable();
+        renderSpacedRepetitionSuperAlert();
+        refreshMetricsAndCharts();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(350, 'sine', 0.05);
+        showInAppToast('1-7-30 log deleted & synced.', '🗑️');
+      } catch (e) {}
+    }
+
+    function toggleQuickAddRevisionBox() {
+      try {
+        const box = document.getElementById('quickAddRevisionFormBox');
+        const sel = document.getElementById('selectQuickRevSubject');
+        if (!box) return;
+        if (box.classList.contains('hidden')) {
+          if (sel) {
+            sel.innerHTML = (appState.items || []).map(it => `<option value="${it.id}">${it.icon || '📖'} ${it.name}</option>`).join('') || '<option value="">General Studies</option>';
+          }
+          box.classList.remove('hidden');
+          const topicEl = document.getElementById('inputQuickRevTopic');
+          if (topicEl) setTimeout(() => topicEl.focus(), 60);
+        } else {
+          box.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function submitQuickSpacedRevisionLog() {
+      try {
+        const sel = document.getElementById('selectQuickRevSubject');
+        const topicEl = document.getElementById('inputQuickRevTopic');
+        const pagesEl = document.getElementById('inputQuickRevPages');
+        const topic = (topicEl?.value || '').trim();
+        const pageRange = (pagesEl?.value || '').trim() || 'Notes / Full';
+        if (!topic) {
+          showInAppToast('Enter a topic name to schedule 1-7-30 revision.', '⚠️');
+          return;
+        }
+        const subId = sel ? sel.value : '';
+        const item = (appState.items || []).find(x => String(x.id) === String(subId));
+        const baseDate = new Date();
+        const baseDateStr = formatLocalYYYYMMDD(baseDate);
+        const newLog = {
+          id: 'spaced_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+          itemId: subId || 'general',
+          subjectName: item ? item.name : 'General Studies',
+          subjectIcon: item ? (item.icon || '📖') : '📖',
+          topic: topic,
+          pageRange: pageRange,
+          totalPages: '1',
+          keyNotes: '',
+          studiedDate: baseDateStr,
+          dayLogged: getActivePlanDayIndex(),
+          rev1Date: baseDateStr,
+          rev1Done: true,
+          rev7Date: formatLocalYYYYMMDD(addLocalDays(baseDate, 7)),
+          rev7Done: false,
+          rev30Date: formatLocalYYYYMMDD(addLocalDays(baseDate, 30)),
+          rev30Done: false
+        };
+        if (!Array.isArray(appState.spacedLogs)) appState.spacedLogs = [];
+        appState.spacedLogs.unshift(newLog);
+        persistAppState();
+        if (topicEl) { topicEl.value = ''; topicEl.focus(); }
+        if (pagesEl) pagesEl.value = '';
+        renderSpacedHubTable();
+        renderSpacedRepetitionSuperAlert();
+        refreshMetricsAndCharts();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(680, 'sine', 0.12);
+        showInAppToast(`✅ "${topic}" added to 1-7-30 Revision Hub!`, '🔁');
+      } catch (e) {}
+    }
+
+    function quickAddInlineSubject() {
+      try {
+        const inp = document.getElementById('inputQuickInlineSubject');
+        const name = (inp?.value || '').trim();
+        if (!name) {
+          showInAppToast('Type a subject name first.', '⚠️');
+          return;
+        }
+        const newItem = {
+          id: 'study_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+          name: name,
+          cat: 'General Prep',
+          icon: '📚',
+          goal: Math.max(1, getTotalPlanDays()),
+          hours: 2
+        };
+        if (!Array.isArray(appState.items)) appState.items = [];
+        appState.items.unshift(newItem);
+        if (!appState.checks) appState.checks = {};
+        appState.checks[newItem.id] = {};
+        persistAppState();
+        if (inp) { inp.value = ''; inp.focus(); }
+        renderAllComponents();
+        refreshMetricsAndCharts();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(700, 'sine', 0.12);
+        showInAppToast(`✅ Added "${name}" & synced live!`, '🎯');
+      } catch (e) {}
     }
 
     function getStorageKey() {
@@ -4273,10 +4107,30 @@
     }
 
     function deleteFeynmanCard(id) {
-      if (!appState.feynmanCards) return;
-      appState.feynmanCards = appState.feynmanCards.filter(c => c.id !== id);
-      persistAppState();
-      renderFeynmanCardsList();
+      try {
+        if (!appState || !Array.isArray(appState.feynmanCards)) return;
+        appState.feynmanCards = appState.feynmanCards.filter(c => String(c.id) !== String(id));
+        persistAppState();
+        renderFeynmanCardsList();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(360, 'sine', 0.06);
+        showInAppToast('Recall card deleted & synced.', '🗑️');
+      } catch (e) {}
+    }
+
+    function clearAllFeynmanCards() {
+      try {
+        appState.feynmanCards = [];
+        persistAppState();
+        renderFeynmanCardsList();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(320, 'sine', 0.08);
+        showInAppToast('All recall cards cleared.', '🗑️');
+      } catch (e) {}
     }
 
     function clearAllFeynmanCards() {
@@ -5015,14 +4869,22 @@
     }
 
     function deleteSingleSubject(id) {
-      appState.items = appState.items.filter(it => String(it.id) !== String(id));
-      if (appState.checks && appState.checks[id]) delete appState.checks[id];
-      persistAppState();
-      renderAllComponents();
-      refreshMetricsAndCharts();
-      renderManageDrawerList();
-      playHapticPop(350, 'sine', 0.08);
-      showInAppToast('Subject removed.', '🗑️');
+      try {
+        if (!appState || !Array.isArray(appState.items)) return;
+        appState.items = appState.items.filter(it => String(it.id) !== String(id));
+        if (appState.checks && appState.checks[id]) delete appState.checks[id];
+        if (appState.microTopics && appState.microTopics[id]) delete appState.microTopics[id];
+        if (appState.subjectSources && appState.subjectSources[id]) delete appState.subjectSources[id];
+        persistAppState();
+        renderAllComponents();
+        refreshMetricsAndCharts();
+        renderManageDrawerList();
+        if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+          window.SmartStudyFirebaseAuth.syncNow(true);
+        }
+        playHapticPop(350, 'sine', 0.08);
+        showInAppToast('Subject deleted & synced.', '🗑️');
+      } catch (e) {}
     }
 
     function deleteAllCustomItemsPrompt() {
@@ -7531,7 +7393,10 @@
               <h3 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)] flex items-center gap-1.5">
                 <span>📜</span> <span>Completed Study & Revision History</span>
               </h3>
-              <span class="text-[9.5px] font-mono text-sky-500 font-bold">Latest First</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9.5px] font-mono text-sky-500 font-bold">Latest First</span>
+                ${sortedLogs.length > 0 ? `<button type="button" onclick="window.ExamSyllabusModule.clearHistoryLogs()" class="text-[10px] font-bold text-rose-500 hover:underline">Clear All</button>` : ''}
+              </div>
             </div>
 
             ${sortedLogs.length === 0 ? `
@@ -7554,9 +7419,12 @@
                         <span class="font-extrabold text-[var(--st-text-head)] block break-words mt-0.5">${escapeHtml(log.topicTitle)}</span>
                         <span class="text-[9.5px] font-mono text-[var(--st-text-muted)] block mt-0.5">📅 ${escapeHtml(dStr)} • ⏱️ ${Number(log.minutes) || 30}m</span>
                       </div>
-                      <span class="px-2 py-1 rounded-lg ${badgeStyle} font-mono font-black text-[9.5px] flex-shrink-0">
-                        ${escapeHtml(log.status || 'Read Done')}
-                      </span>
+                      <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <span class="px-2 py-1 rounded-lg ${badgeStyle} font-mono font-black text-[9.5px]">
+                          ${escapeHtml(log.status || 'Read Done')}
+                        </span>
+                        <button type="button" onclick="window.ExamSyllabusModule.deleteHistoryLog('${escapeHtml(log.id)}')" class="w-7 h-7 rounded-lg st-glass text-xs text-slate-400 hover:text-rose-500 flex items-center justify-center" title="Delete Log">✕</button>
+                      </div>
                     </div>
                   `;
                 }).join('')}
@@ -7564,6 +7432,26 @@
             `}
           </div>
         `;
+      }
+
+      function deleteHistoryLog(logId) {
+        try {
+          state.sessionLogs = (state.sessionLogs || []).filter(l => String(l.id) !== String(logId));
+          saveState();
+          playSound(360);
+          notify('History log deleted.', '🗑️');
+          render();
+        } catch (e) {}
+      }
+
+      function clearHistoryLogs() {
+        try {
+          state.sessionLogs = [];
+          saveState();
+          playSound(320);
+          notify('History logs cleared.', '🗑️');
+          render();
+        } catch (e) {}
       }
 
       window.ExamSyllabusModule = {
@@ -7591,21 +7479,41 @@
         rescheduleMissedSlot,
         bulkRescheduleTodayMissed,
         deleteTimetableSlot,
-        render
-      };
-
-      if (document.readyState === 'loading') {
-        window.addEventListener('DOMContentLoaded', () => {
+        deleteHistoryLog,
+        clearHistoryLogs,
+        reloadFromStorage: function () {
           try {
-            wrapGlobalSwitchTab();
+            state = loadState();
             render();
           } catch (e) {}
-        });
-      } else {
-        try {
-          wrapGlobalSwitchTab();
-          render();
-        } catch (e) {}
+        },
+        render
+      };
+      function scheduleAutoCloudSync(immediate) {
+        if (isRemoteSync) return;
+        if (!currentUserRecord || !currentUserRecord.uid) return;
+        setSyncPillState('syncing');
+        clearTimeout(syncDebounceTimer);
+        const delayMs = immediate === true ? 40 : 350;
+        syncDebounceTimer = setTimeout(async () => {
+          try {
+            if (isRemoteSync) return;
+            const snapshot = collectUserSnapshot();
+            currentUserRecord.workspace = snapshot;
+            localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(currentUserRecord));
+            const emailKey = encodeEmailKey(currentUserRecord.profile.email);
+            const ok = await saveUserRecordToRealtimeDb(currentUserRecord.uid, emailKey, currentUserRecord);
+            const statusEl = document.getElementById('footerCloudSyncStatus');
+            if (statusEl) {
+              statusEl.textContent = ok
+                ? `Cloud Synced (${currentUserRecord.profile.email}) • Live`
+                : `Offline Cached (${currentUserRecord.profile.email}) • Will Sync Online`;
+            }
+            setSyncPillState(ok ? 'live' : 'offline');
+          } catch (e) {
+            setSyncPillState('offline');
+          }
+        }, delayMs);
       }
     })();
 
@@ -8119,6 +8027,9 @@
           if (typeof renderHourlyDensityGrid === 'function') renderHourlyDensityGrid();
           if (typeof activeTab !== 'undefined' && activeTab === 'spacedhub' && typeof renderSpacedHubTable === 'function') {
             renderSpacedHubTable();
+          }
+          if (window.ExamSyllabusModule && typeof window.ExamSyllabusModule.reloadFromStorage === 'function') {
+            window.ExamSyllabusModule.reloadFromStorage();
           }
           refreshLiveProfileDisplays();
         } catch (e) {}
