@@ -480,11 +480,14 @@
 
     <!-- Hidden nav button proxies to preserve existing switchTab() & ExamSyllabusModule references -->
     <div class="hidden" aria-hidden="true">
-      <button type="button" id="navBtn_examtracker"></button>
     </div>
 
+    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (5 CORE FEATURES) -->
+    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2 sm:px-4">
+      <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
     <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (4 CORE FEATURES) -->
-    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-3 sm:px-5">
+    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-2.5 sm:px-4">
       <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
         <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
           <span class="text-base leading-none">📋</span>
@@ -507,6 +510,7 @@
         </button>
       </div>
     </nav>
+    <button type="button" id="navBtn_examtracker" class="hidden" aria-hidden="true"></button>
 
   <!-- MAIN SCROLLABLE MOBILE CONTENT CONTAINER -->
   <main class="app-scroll-body px-3.5 sm:px-5 pt-4 space-y-4 max-w-lg mx-auto w-full">
@@ -601,17 +605,17 @@
         <div class="grid grid-cols-4 gap-1.5 text-center font-mono" id="countdownDisplay">
           <!-- Days -->
           <div class="p-1.5 rounded-xl bg-[var(--st-card)] border border-[var(--st-border)] shadow-sm">
-            <span id="cdDays" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">89</span>
+            <span id="cdDays" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">00</span>
             <span class="text-[8px] uppercase font-bold text-[var(--st-text-muted)] block">Days</span>
           </div>
           <!-- Hours -->
           <div class="p-1.5 rounded-xl bg-[var(--st-card)] border border-[var(--st-border)] shadow-sm">
-            <span id="cdHours" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">23</span>
+            <span id="cdHours" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">00</span>
             <span class="text-[8px] uppercase font-bold text-[var(--st-text-muted)] block">Hours</span>
           </div>
           <!-- Mins -->
           <div class="p-1.5 rounded-xl bg-[var(--st-card)] border border-[var(--st-border)] shadow-sm">
-            <span id="cdMins" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">59</span>
+            <span id="cdMins" class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 block leading-tight">00</span>
             <span class="text-[8px] uppercase font-bold text-[var(--st-text-muted)] block">Mins</span>
           </div>
           <!-- Secs -->
@@ -629,7 +633,7 @@
           <span class="text-[var(--st-text-muted)] flex items-center gap-1">
             <span>📈</span> <span>Required Velocity:</span>
           </span>
-          <span id="lblTargetRequiredPace" class="font-extrabold text-sky-500">~6.0h / Day Pace</span>
+          <span id="lblTargetRequiredPace" class="font-extrabold text-sky-500">0.0h / Day Pace</span>
         </div>
 
         <!-- Aspirant Manifesto Strip -->
@@ -684,14 +688,14 @@
         <!-- Card 2: Today's Target -->
         <div class="st-glass p-4 rounded-2xl flex flex-col justify-between border border-[var(--st-border)] hover:border-emerald-500/40 transition-colors">
           <div class="flex items-center justify-between">
-            <span id="card2Title" class="text-xs font-extrabold uppercase tracking-wider text-[var(--st-text-muted)]">Today's Study</span>
-            <span class="text-[10px] font-mono font-bold text-[var(--st-text-muted)] px-2 py-0.5 rounded bg-slate-200/50 dark:bg-slate-800">D<span id="metricActiveDayNum">1</span></span>
+            <span id="card2Title" class="text-xs font-extrabold uppercase tracking-wider text-[var(--st-text-muted)]">Today's Target</span>
+            <span class="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20">Day <span id="metricActiveDayNum">1</span>/<span id="metricTotalPlanDaysBadge">30</span></span>
           </div>
           <div class="flex items-baseline justify-between mt-2.5">
             <span id="metricTodayHours" class="text-2xl font-display font-black text-emerald-600 dark:text-emerald-400 leading-tight">0.0h</span>
             <span class="text-xs text-emerald-500 font-bold" id="metricTodayRatio">0/0 Topics</span>
           </div>
-          <p id="card2Note" class="text-[10px] text-[var(--st-text-muted)] mt-2 font-medium">Based on daily target pace</p>
+          <p id="card2Note" class="text-[10px] text-[var(--st-text-muted)] mt-2 font-medium">Locked to live calendar date • 0.0h goal</p>
         </div>
 
         <!-- Card 3: Streak -->
@@ -3081,16 +3085,64 @@
     let zenModeActive = false;
     let activeTab = 'matrix';
 
+    // ================= LOCAL-MIDNIGHT CALENDAR & TARGET DATE ENGINE (ZERO UTC SHIFT) =================
+    function formatLocalYYYYMMDD(dateObj) {
+      const d = (dateObj instanceof Date && !isNaN(dateObj.getTime())) ? dateObj : new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalMidnight(dateInput) {
+      if (!dateInput) return null;
+      if (dateInput instanceof Date && !isNaN(dateInput.getTime())) {
+        return new Date(dateInput.getFullYear(), dateInput.getMonth(), dateInput.getDate(), 0, 0, 0, 0);
+      }
+      const str = String(dateInput).trim();
+      const ymdMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (ymdMatch) {
+        const y = parseInt(ymdMatch[1], 10);
+        const m = parseInt(ymdMatch[2], 10) - 1;
+        const d = parseInt(ymdMatch[3], 10);
+        const parsed = new Date(y, m, d, 0, 0, 0, 0);
+        return isNaN(parsed.getTime()) ? null : parsed;
+      }
+      const fallback = new Date(str);
+      if (isNaN(fallback.getTime())) return null;
+      return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate(), 0, 0, 0, 0);
+    }
+
+    function getLocalTodayMidnight() {
+      const n = new Date();
+      return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 0, 0, 0, 0);
+    }
+
+    function addLocalDays(baseDate, daysOffset) {
+      const b = parseLocalMidnight(baseDate) || getLocalTodayMidnight();
+      const res = new Date(b.getFullYear(), b.getMonth(), b.getDate() + (parseInt(daysOffset, 10) || 0), 0, 0, 0, 0);
+      return res;
+    }
+
+    function diffLocalCalendarDays(fromDate, toDate) {
+      const a = parseLocalMidnight(fromDate);
+      const b = parseLocalMidnight(toDate);
+      if (!a || !b) return 0;
+      return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
     const liveNow = new Date();
-    const currentYear = liveNow.getFullYear();
-    const currentMonth = liveNow.getMonth();
+    let currentYear = liveNow.getFullYear();
+    let currentMonth = liveNow.getMonth();
     let mobileActiveDay = liveNow.getDate();
+    let lastObservedLocalDateStr = formatLocalYYYYMMDD(liveNow);
 
     let appState = null;
     let studentName = localStorage.getItem('st_student_name') || 'Aspirant';
     let targetExamName = localStorage.getItem('st_target_exam_name') || '';
     let targetExamDate = localStorage.getItem('st_target_exam_date') || '';
-    let targetExamDays = parseInt(localStorage.getItem('st_target_exam_days') || '30');
+    let targetExamDays = parseInt(localStorage.getItem('st_target_exam_days') || '0', 10) || 0;
+    let planStartDateStr = localStorage.getItem('st_plan_start_date') || '';
     let targetManifesto = localStorage.getItem('st_target_manifesto') || 'AIR Under 100 / Dream Service';
     let selectedRecallClarity = 5;
     let streakShields = parseInt(localStorage.getItem('st_streak_shields') || '2');
@@ -3211,41 +3263,122 @@
           targetExamName = 'UPSC Civil Services';
           localStorage.setItem('st_target_exam_name', targetExamName);
         }
-        if (!targetExamDate) {
-          const d = new Date();
-          d.setDate(d.getDate() + 90);
-          targetExamDate = d.toISOString();
-          localStorage.setItem('st_target_exam_date', targetExamDate);
-        }
+        ensureNormalizedTargetSchedule();
 
         updateExamDisplayInfo();
         startExamCountdown();
+        setupLiveCalendarRolloverWatcher();
+        renderAllComponents();
+        refreshMetricsAndCharts();
         window.scrollTo(0, 0);
       } catch (err) {
         console.error('Boot error caught safely:', err);
       }
     });
 
+    function ensureNormalizedTargetSchedule() {
+      const todayMid = getLocalTodayMidnight();
+      const todayStr = formatLocalYYYYMMDD(todayMid);
+
+      if (!planStartDateStr || !parseLocalMidnight(planStartDateStr)) {
+        planStartDateStr = todayStr;
+        localStorage.setItem('st_plan_start_date', planStartDateStr);
+      }
+
+      const parsedTarget = parseLocalMidnight(targetExamDate);
+      if (parsedTarget) {
+        targetExamDate = formatLocalYYYYMMDD(parsedTarget);
+        const rem = Math.max(0, diffLocalCalendarDays(todayMid, parsedTarget));
+        if (!targetExamDays || targetExamDays <= 0) {
+          targetExamDays = Math.max(1, rem || 1);
+        }
+      } else {
+        const daysToUse = (targetExamDays && targetExamDays > 0) ? targetExamDays : 30;
+        targetExamDays = daysToUse;
+        targetExamDate = formatLocalYYYYMMDD(addLocalDays(todayMid, daysToUse));
+      }
+
+      localStorage.setItem('st_target_exam_date', targetExamDate);
+      localStorage.setItem('st_target_exam_days', String(targetExamDays));
+    }
+
+    function setupLiveCalendarRolloverWatcher() {
+      function checkCalendarRollover() {
+        try {
+          const now = new Date();
+          const nowStr = formatLocalYYYYMMDD(now);
+          if (nowStr !== lastObservedLocalDateStr) {
+            lastObservedLocalDateStr = nowStr;
+            currentYear = now.getFullYear();
+            currentMonth = now.getMonth();
+            mobileActiveDay = now.getDate();
+            updateExamDisplayInfo();
+            renderAllComponents();
+            refreshMetricsAndCharts();
+            if (typeof showInAppToast === 'function') {
+              showInAppToast(`📅 Live date updated to ${now.getDate()} ${MONTH_NAMES[currentLang][now.getMonth()]}!`, '✨');
+            }
+          }
+        } catch (e) {}
+      }
+
+      setInterval(checkCalendarRollover, 15000);
+      window.addEventListener('focus', checkCalendarRollover);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkCalendarRollover();
+      });
+    }
+
+    function getPlanTimelineInfo() {
+      const todayMid = getLocalTodayMidnight();
+      const targetMid = parseLocalMidnight(targetExamDate) || addLocalDays(todayMid, Math.max(1, targetExamDays || 30));
+      let startMid = parseLocalMidnight(planStartDateStr) || todayMid;
+      if (startMid.getTime() > todayMid.getTime()) {
+        startMid = todayMid;
+      }
+
+      const remainingDays = Math.max(0, diffLocalCalendarDays(todayMid, targetMid));
+      const elapsedDays = Math.max(0, diffLocalCalendarDays(startMid, todayMid));
+      const computedSpan = Math.max(1, diffLocalCalendarDays(startMid, targetMid) + 1);
+      const totalDays = Math.min(365, Math.max(computedSpan, (targetExamDays && targetExamDays > 0) ? targetExamDays : computedSpan));
+      const activeDayNum = Math.min(totalDays, Math.max(1, elapsedDays + 1));
+
+      return {
+        todayMid,
+        targetMid,
+        startMid,
+        remainingDays,
+        totalDays,
+        activeDayNum
+      };
+    }
+
+    function getActivePlanDayIndex() {
+      return getPlanTimelineInfo().activeDayNum;
+    }
+
     // ================= MOBILE DAYS CAROUSEL & CARDS =================
     function renderMobileDaysCarousel() {
       const container = document.getElementById('mobileDaysContainer');
       if (!container) return;
-      const totalDays = getTotalPlanDays();
-      const isCur = new Date().getFullYear() === currentYear && new Date().getMonth() === currentMonth;
-      const realToday = isCur ? new Date().getDate() : 1;
+      const timeline = getPlanTimelineInfo();
+      const totalDays = timeline.totalDays;
+      const realToday = timeline.activeDayNum;
 
       let html = '';
       for (let day = 1; day <= totalDays; day++) {
-        const dObj = new Date(currentYear, currentMonth, day);
+        const dObj = addLocalDays(timeline.startMid, day - 1);
         const dayStr = WEEK_DAYS[currentLang][dObj.getDay()];
+        const calDateNum = dObj.getDate();
+        const calMonShort = MONTH_NAMES[currentLang][dObj.getMonth()].slice(0, 3);
         const isToday = day === realToday;
         const isPast = day < realToday;
 
         if (isToday) {
           html += `
-            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[60px] h-[90px] py-2.5 px-1.5 rounded-2xl text-center select-none bg-gradient-to-b from-sky-500 via-blue-600 to-indigo-600 text-white font-black transition-all relative st-live-tile ring-2 ring-sky-300 shadow-lg shadow-sky-500/40">
-              <span class="text-[10px] uppercase tracking-wider font-extrabold opacity-95 block drop-shadow-sm">${dayStr}</span>
-              <span class="text-2xl font-mono font-black leading-none block my-auto drop-shadow">${day}</span>
+            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[64px] h-[94px] py-2 px-1.5 rounded-2xl text-center select-none bg-gradient-to-b from-sky-500 via-blue-600 to-indigo-600 text-white font-black transition-all relative st-live-tile ring-2 ring-sky-300 shadow-lg shadow-sky-500/40" title="Day ${day} (${calDateNum} ${calMonShort})">
+              <span class="text-[9.5px] uppercase tracking-wider font-extrabold opacity-95 block drop-shadow-sm">${dayStr} • D${day}</span>
+              <span class="text-xl font-mono font-black leading-none block my-auto drop-shadow">${calDateNum} ${calMonShort}</span>
               <div class="px-2 py-0.5 rounded-full bg-white/20 border border-white/40 uppercase shadow-sm block st-live-badge flex items-center justify-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span>
                 <span class="text-[8.5px] font-mono tracking-wider font-black">LIVE</span>
@@ -3254,18 +3387,18 @@
           `;
         } else if (isPast) {
           html += `
-            <div onclick="openDayHistoryModal(${day})" class="flex-shrink-0 flex flex-col items-center justify-between w-[52px] h-[82px] py-2 px-1 rounded-2xl text-center select-none st-glass border border-[var(--st-border)] hover:border-sky-500/50 hover:bg-sky-500/10 cursor-pointer active:scale-95 transition-all group shadow-sm" title="Click to view study history">
-              <span class="text-[9.5px] uppercase tracking-tight font-extrabold text-[var(--st-text-muted)] group-hover:text-sky-500 block transition-colors">${dayStr}</span>
-              <span class="text-base font-mono font-extrabold text-[var(--st-text-head)] block my-auto">${day}</span>
+            <div onclick="openDayHistoryModal(${day})" class="flex-shrink-0 flex flex-col items-center justify-between w-[56px] h-[86px] py-2 px-1 rounded-2xl text-center select-none st-glass border border-[var(--st-border)] hover:border-sky-500/50 hover:bg-sky-500/10 cursor-pointer active:scale-95 transition-all group shadow-sm" title="Day ${day} (${calDateNum} ${calMonShort}) • Click to view history">
+              <span class="text-[9px] uppercase tracking-tight font-extrabold text-[var(--st-text-muted)] group-hover:text-sky-500 block transition-colors">${dayStr} • D${day}</span>
+              <span class="text-xs font-mono font-extrabold text-[var(--st-text-head)] block my-auto">${calDateNum} ${calMonShort}</span>
               <span class="text-xs block opacity-75 group-hover:opacity-100 group-hover:scale-110 transition-all">📜</span>
             </div>
           `;
         } else {
           html += `
-            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[52px] h-[82px] py-2 px-1 rounded-2xl text-center select-none bg-black/[0.02] dark:bg-white/[0.02] border border-dashed border-[var(--st-border)] opacity-35 font-medium cursor-not-allowed">
-              <span class="text-[9.5px] uppercase tracking-tight block text-[var(--st-text-muted)]">${dayStr}</span>
-              <span class="text-base font-mono block my-auto text-[var(--st-text-muted)]">${day}</span>
-              <span class="text-[11px] block opacity-40">🔒</span>
+            <div class="flex-shrink-0 flex flex-col items-center justify-between w-[56px] h-[86px] py-2 px-1 rounded-2xl text-center select-none bg-black/[0.02] dark:bg-white/[0.02] border border-dashed border-[var(--st-border)] opacity-45 font-medium cursor-not-allowed" title="Day ${day} (${calDateNum} ${calMonShort})">
+              <span class="text-[9px] uppercase tracking-tight block text-[var(--st-text-muted)]">${dayStr} • D${day}</span>
+              <span class="text-xs font-mono block my-auto text-[var(--st-text-muted)]">${calDateNum} ${calMonShort}</span>
+              <span class="text-[11px] block opacity-50">🔒</span>
             </div>
           `;
         }
@@ -3287,9 +3420,9 @@
     function renderMobileCards() {
       const container = document.getElementById('mobileCardsContainer');
       if (!container) return;
-      const totalDays = getTotalPlanDays();
-      const isCur = new Date().getFullYear() === currentYear && new Date().getMonth() === currentMonth;
-      const realToday = isCur ? new Date().getDate() : 1;
+      const timeline = getPlanTimelineInfo();
+      const totalDays = timeline.totalDays;
+      const realToday = timeline.activeDayNum;
 
       let items = appState.items || [];
       if (activeSubjectCategoryFilter !== 'all') {
@@ -3438,7 +3571,10 @@
 
     // ================= READ-ONLY DAY HISTORY MODAL =================
     function openDayHistoryModal(day) {
-      safeText('lblHistoryTargetDate', `Day ${day} (${day} ${MONTH_NAMES[currentLang][currentMonth]} ${currentYear})`);
+      const timeline = getPlanTimelineInfo();
+      const dObj = addLocalDays(timeline.startMid, day - 1);
+      const dayNameStr = WEEK_DAYS[currentLang][dObj.getDay()];
+      safeText('lblHistoryTargetDate', `Day ${day} (${dayNameStr}, ${dObj.getDate()} ${MONTH_NAMES[currentLang][dObj.getMonth()]} ${dObj.getFullYear()})`);
       const energy = (appState.dailyEnergy && appState.dailyEnergy[day]) || 'Normal';
       let rawSleep = (appState.dailySleep && appState.dailySleep[day]) || '7h';
       // Clean string to avoid duplicate 'h' (e.g. '7hh' -> '7.0h')
@@ -3605,8 +3741,7 @@
     function updateStaticTexts() {
       const t = I18N[currentLang] || I18N.en;
       safeText('card1Title', t.card1);
-      safeText('card2Title', t.card2);
-      safeText('card2Note', t.card2Note);
+      safeText('card2Title', "Today's Target");
       safeText('card3Title', t.card3);
       safeText('card3Note', t.card3Note);
       safeText('mobileSliderTitle', t.mobileSliderTitle);
@@ -3634,6 +3769,8 @@
           }
         }
       });
+      const examSec = document.getElementById('tabContentExamtracker');
+      if (examSec) examSec.classList.add('hidden');
 
       if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
         window.SmartStudyMenu.syncActiveSection(tabId);
@@ -3679,10 +3816,8 @@
       const kpiTotal = document.getElementById('kpiSpacedTotalLogs');
 
       const allLogs = appState.spacedLogs || [];
-      const todayStr = new Date().toISOString().split('T')[0];
-      const next7Date = new Date();
-      next7Date.setDate(next7Date.getDate() + 7);
-      const next7Str = next7Date.toISOString().split('T')[0];
+      const todayStr = formatLocalYYYYMMDD(new Date());
+      const next7Str = formatLocalYYYYMMDD(addLocalDays(new Date(), 7));
 
       let dueCount = 0;
       let upcomingCount = 0;
@@ -3959,10 +4094,9 @@
       appState.checks[itemId][day] = true;
 
       const baseDate = new Date();
+      const baseDateStr = formatLocalYYYYMMDD(baseDate);
       function getOffsetDateString(offsetDays) {
-        const d = new Date(baseDate);
-        d.setDate(d.getDate() + offsetDays);
-        return d.toISOString().split('T')[0];
+        return formatLocalYYYYMMDD(addLocalDays(baseDate, offsetDays));
       }
 
       const newLog = {
@@ -3974,9 +4108,9 @@
         pageRange: pageRange,
         totalPages: totalPages || '1',
         keyNotes: keyNotes,
-        studiedDate: baseDate.toISOString().split('T')[0],
+        studiedDate: baseDateStr,
         dayLogged: day,
-        rev1Date: baseDate.toISOString().split('T')[0],
+        rev1Date: baseDateStr,
         rev1Done: true,
         rev7Date: getOffsetDateString(7),
         rev7Done: false,
@@ -4339,10 +4473,7 @@
     function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
 
     function getTotalPlanDays() {
-      if (targetExamDays && targetExamDays > 0) {
-        return Math.min(365, targetExamDays);
-      }
-      return daysInMonth(currentYear, currentMonth);
+      return getPlanTimelineInfo().totalDays;
     }
 
     function checkSpacedRepetitionDue(checks, realToday) {
@@ -4357,7 +4488,7 @@
       const badgesContainer = document.getElementById('revisionQueueBadges');
       if (!wrapper || !badgesContainer) return;
 
-      const realToday = new Date().getDate();
+      const realToday = getActivePlanDayIndex();
       let dueList = [];
 
       if (appState.items) {
@@ -5171,20 +5302,46 @@
       const barEl = document.getElementById('barOverallPct');
       if (barEl) barEl.style.width = `${overallPct}%`;
 
-      const isCurrentMonth = new Date().getFullYear() === currentYear && new Date().getMonth() === currentMonth;
-      const todayDay = isCurrentMonth ? new Date().getDate() : 1;
+      const timeline = getPlanTimelineInfo();
+      const todayDay = timeline.activeDayNum;
+      safeText('metricActiveDayNum', String(todayDay));
+      safeText('metricTotalPlanDaysBadge', String(timeline.totalDays));
+
       let todayDone = 0;
       let todayHours = 0;
+      let dailyPlannedHours = 0;
       if (appState.items) {
         appState.items.forEach(it => {
+          const itemDailyHrs = Number(it.hours) || 1;
+          dailyPlannedHours += itemDailyHrs;
           if (appState.checks[it.id] && appState.checks[it.id][todayDay]) {
             todayDone++;
-            todayHours += (it.hours || 1);
+            todayHours += itemDailyHrs;
           }
         });
       }
+
+      const remainingHoursForPace = Math.max(0, targetHoursTotal - totalHoursInvested);
+      const effectiveRemDays = Math.max(1, timeline.remainingDays);
+      const dynamicDailyTargetHrs = timeline.remainingDays > 0
+        ? Math.max(dailyPlannedHours, +(remainingHoursForPace / effectiveRemDays).toFixed(1))
+        : remainingHoursForPace;
+
       safeText('metricTodayHours', `${todayHours.toFixed(1)}h`);
-      safeText('metricTodayRatio', `${todayDone}/${totalItems} Done`);
+      safeText('metricTodayRatio', `${todayDone}/${totalItems} Topics`);
+      safeText('card2Note', `${formatLocalYYYYMMDD(timeline.todayMid)} • Goal: ${dynamicDailyTargetHrs.toFixed(1)}h today (${timeline.remainingDays}d left)`);
+
+      const paceEl = document.getElementById('lblTargetRequiredPace');
+      if (paceEl) {
+        if (timeline.remainingDays <= 0) {
+          paceEl.textContent = remainingHoursForPace > 0
+            ? `Target Day Reached • ${remainingHoursForPace.toFixed(1)}h Left`
+            : 'Target Day Reached • 100% Ready';
+        } else {
+          const reqPerDay = (remainingHoursForPace / timeline.remainingDays).toFixed(1);
+          paceEl.textContent = `~${reqPerDay}h / Day (${timeline.remainingDays} Days Left)`;
+        }
+      }
 
       // ================= PERIODIC COMPARISON & PERCENTAGE DELTA ENGINE =================
       const yesterdayDay = todayDay - 1;
@@ -5501,8 +5658,7 @@
       let startDay = 1;
       let endDay = totalDays;
 
-      const isCurrentMonth = new Date().getFullYear() === currentYear && new Date().getMonth() === currentMonth;
-      const todayDay = isCurrentMonth ? new Date().getDate() : totalDays;
+      const todayDay = getActivePlanDayIndex();
 
       if (chartFilterRangeMode === '7d') {
         startDay = Math.max(1, todayDay - 6);
@@ -5642,12 +5798,10 @@
       if (!selA || !selB) return;
 
       const totalDays = getTotalPlanDays();
-      const isCur = new Date().getFullYear() === currentYear && new Date().getMonth() === currentMonth;
-      const realToday = isCur ? new Date().getDate() : 1;
+      const realToday = getActivePlanDayIndex();
 
       let optionsHtml = '';
       for (let d = 1; d <= totalDays; d++) {
-        const isToday = d === realToday;
         optionsHtml += `<option value="${d}">${d === realToday ? `Day ${d} (Today)` : `Day ${d}`}</option>`;
       }
 
@@ -5937,13 +6091,14 @@
         const hrs = String(now.getHours() % 12 || 12).padStart(2, '0');
         const mins = String(now.getMinutes()).padStart(2, '0');
         const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
-        const dateStr = `${now.getDate()} ${MONTH_NAMES[currentLang][now.getMonth()]}`;
+        const dayShort = WEEK_DAYS[currentLang][now.getDay()];
+        const dateStr = `${dayShort}, ${now.getDate()} ${MONTH_NAMES[currentLang][now.getMonth()]} ${now.getFullYear()}`;
         const str = `${hrs}:${mins} ${ampm} • ${dateStr}`;
         safeText('liveDateString', str);
         safeText('liveDateSectionBadge', str);
       }
       tick();
-      setInterval(tick, 30000);
+      setInterval(tick, 10000);
     }
 
     function openExamSetupModal() {
@@ -5955,11 +6110,14 @@
       
       if (nameInput) nameInput.value = studentName || '';
       if (examInput) examInput.value = targetExamName || '';
-      if (targetDateInput && targetExamDate) {
-        targetDateInput.value = new Date(targetExamDate).toISOString().split('T')[0];
-        syncDaysFromDate(targetDateInput.value);
+      const parsedTarget = parseLocalMidnight(targetExamDate);
+      if (targetDateInput && parsedTarget) {
+        const ymd = formatLocalYYYYMMDD(parsedTarget);
+        targetDateInput.value = ymd;
+        syncDaysFromDate(ymd);
       } else if (targetDaysInput) {
         targetDaysInput.value = targetExamDays || 30;
+        syncDateFromDays(targetDaysInput.value);
       }
       if (modal) modal.classList.remove('hidden');
       playHapticPop(500, 'sine', 0.05);
@@ -5979,17 +6137,19 @@
 
     function syncDaysFromDate(dateVal) {
       if (!dateVal) return;
-      const diff = Math.max(1, Math.round((new Date(dateVal).getTime() - new Date().getTime()) / 86400000));
+      const targetMid = parseLocalMidnight(dateVal);
+      const todayMid = getLocalTodayMidnight();
+      if (!targetMid) return;
+      const diff = Math.max(0, diffLocalCalendarDays(todayMid, targetMid));
       const targetDaysInput = document.getElementById('inputExamTargetDays');
       if (targetDaysInput) targetDaysInput.value = diff;
     }
 
     function syncDateFromDays(daysVal) {
-      const days = parseInt(daysVal) || 30;
-      const d = new Date();
-      d.setDate(d.getDate() + days);
+      const days = Math.max(0, parseInt(daysVal, 10) || 0);
+      const targetMid = addLocalDays(getLocalTodayMidnight(), days);
       const targetDateInput = document.getElementById('inputExamTargetDate');
-      if (targetDateInput) targetDateInput.value = d.toISOString().split('T')[0];
+      if (targetDateInput) targetDateInput.value = formatLocalYYYYMMDD(targetMid);
     }
 
     function saveExamSetupAndContinue() {
@@ -6002,22 +6162,29 @@
 
       studentName = (nameInput && nameInput.value.trim()) || 'Aspirant';
       targetExamName = (examInput && examInput.value.trim()) || 'Target Exam';
-      const daysVal = parseInt(targetDaysInput ? targetDaysInput.value : '30') || 30;
-      const dateVal = targetDateInput ? targetDateInput.value : '';
+      const todayMid = getLocalTodayMidnight();
+      const dateVal = targetDateInput ? targetDateInput.value.trim() : '';
+      const rawDaysInput = parseInt(targetDaysInput ? targetDaysInput.value : '', 10);
 
-      targetExamDays = daysVal;
-      if (dateVal) {
-        targetExamDate = new Date(dateVal + 'T23:59:59').toISOString();
+      let chosenTargetMid = parseLocalMidnight(dateVal);
+      if (chosenTargetMid) {
+        targetExamDate = formatLocalYYYYMMDD(chosenTargetMid);
+        const remDays = Math.max(0, diffLocalCalendarDays(todayMid, chosenTargetMid));
+        targetExamDays = Math.max(1, remDays);
       } else {
-        const d = new Date();
-        d.setDate(d.getDate() + daysVal);
-        targetExamDate = d.toISOString();
+        const safeDays = (!isNaN(rawDaysInput) && rawDaysInput >= 0) ? rawDaysInput : 30;
+        chosenTargetMid = addLocalDays(todayMid, safeDays);
+        targetExamDate = formatLocalYYYYMMDD(chosenTargetMid);
+        targetExamDays = Math.max(1, safeDays);
       }
+
+      planStartDateStr = formatLocalYYYYMMDD(todayMid);
 
       localStorage.setItem('st_student_name', studentName);
       localStorage.setItem('st_target_exam_name', targetExamName);
       localStorage.setItem('st_target_exam_date', targetExamDate);
-      localStorage.setItem('st_target_exam_days', targetExamDays.toString());
+      localStorage.setItem('st_target_exam_days', String(targetExamDays));
+      localStorage.setItem('st_plan_start_date', planStartDateStr);
 
       if (checkBundle && checkBundle.checked && presetSelect) {
         const preset = presetSelect.value;
@@ -6033,15 +6200,20 @@
       startExamCountdown();
       renderAllComponents();
       refreshMetricsAndCharts();
+      if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
+        window.SmartStudyFirebaseAuth.syncNow();
+      }
       playHapticPop(650, 'sine', 0.1);
-      showInAppToast(`Welcome ${studentName}! Profile configured.`);
+      showInAppToast(`Target locked: ${targetExamDate} (${diffLocalCalendarDays(todayMid, chosenTargetMid)} days)!`, '🎯');
     }
 
     function updateExamDisplayInfo() {
       safeText('displayTargetExamName', targetExamName || 'Target Exam');
-      if (targetExamDate) {
-        const d = new Date(targetExamDate);
-        safeText('examTargetDateBadge', `📅 ${d.getDate()} ${MONTH_NAMES[currentLang][d.getMonth()]} ${d.getFullYear()}`);
+      const d = parseLocalMidnight(targetExamDate);
+      if (d) {
+        const dayShort = WEEK_DAYS[currentLang][d.getDay()];
+        const rem = Math.max(0, diffLocalCalendarDays(getLocalTodayMidnight(), d));
+        safeText('examTargetDateBadge', `📅 ${dayShort}, ${d.getDate()} ${MONTH_NAMES[currentLang][d.getMonth()]} ${d.getFullYear()} (${rem}d)`);
       }
     }
 
@@ -6049,24 +6221,22 @@
     function startExamCountdown() {
       if (countdownInterval) clearInterval(countdownInterval);
       function tick() {
-        if (!targetExamDate) return;
-        const diff = Math.max(0, new Date(targetExamDate).getTime() - new Date().getTime());
-        const days = Math.floor(diff / 86400000);
+        const targetMid = parseLocalMidnight(targetExamDate);
+        if (!targetMid) return;
+        const now = new Date();
+        // End of user-set target date in local time (23:59:59) so target day itself counts down cleanly
+        const targetEndLocal = new Date(targetMid.getFullYear(), targetMid.getMonth(), targetMid.getDate(), 23, 59, 59, 999);
+        const diff = Math.max(0, targetEndLocal.getTime() - now.getTime());
+
+        const exactCalendarDays = Math.max(0, diffLocalCalendarDays(getLocalTodayMidnight(), targetMid));
         const hours = Math.floor((diff % 86400000) / 3600000);
         const mins = Math.floor((diff % 3600000) / 60000);
         const secs = Math.floor((diff % 60000) / 1000);
 
-        safeText('cdDays', String(days).padStart(2, '0'));
+        safeText('cdDays', String(exactCalendarDays).padStart(2, '0'));
         safeText('cdHours', String(hours).padStart(2, '0'));
         safeText('cdMins', String(mins).padStart(2, '0'));
         safeText('cdSecs', String(secs).padStart(2, '0'));
-
-        // Compute daily required study pace
-        const paceEl = document.getElementById('lblTargetRequiredPace');
-        if (paceEl) {
-          const reqHours = days > 0 ? (Math.max(1, 185) / Math.max(1, days)).toFixed(1) : '6.0';
-          paceEl.textContent = `~${reqHours}h / Day Target Pace`;
-        }
       }
       tick();
       countdownInterval = setInterval(tick, 1000);
@@ -6393,7 +6563,7 @@
             const btn = document.getElementById(`navBtn_${t}`);
             if (el) el.classList.add('hidden');
             if (btn) {
-              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
+              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
             }
           });
 
@@ -6401,7 +6571,10 @@
           const targetBtn = document.getElementById('navBtn_examtracker');
           if (targetSection) targetSection.classList.remove('hidden');
           if (targetBtn) {
-            targetBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+            targetBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+          }
+          if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
+            window.SmartStudyMenu.syncActiveSection('examtracker');
           }
           playSound(540);
           render();
@@ -6416,7 +6589,7 @@
             const btn = document.getElementById('navBtn_examtracker');
             if (sec) sec.classList.add('hidden');
             if (btn) {
-              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
+              btn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
             }
             return origSwitchTab.apply(this, arguments);
           };
@@ -7915,6 +8088,15 @@
             });
           }
 
+          // Re-hydrate user-configured target date/day & start date after restoring localStorage
+          const syncedDate = localStorage.getItem('st_target_exam_date');
+          const syncedDays = parseInt(localStorage.getItem('st_target_exam_days') || '0', 10);
+          const syncedStart = localStorage.getItem('st_plan_start_date');
+          if (syncedDate) targetExamDate = syncedDate;
+          if (syncedDays > 0) targetExamDays = syncedDays;
+          if (syncedStart) planStartDateStr = syncedStart;
+          if (typeof ensureNormalizedTargetSchedule === 'function') ensureNormalizedTargetSchedule();
+
           if (ws.appState && Array.isArray(ws.appState.items)) {
             appState = ws.appState;
             const key = (typeof getStorageKey === 'function') ? getStorageKey() : ws.activeStorageKey;
@@ -7925,6 +8107,7 @@
 
           if (typeof updateStudentNameDisplay === 'function') updateStudentNameDisplay();
           if (typeof updateExamDisplayInfo === 'function') updateExamDisplayInfo();
+          if (typeof startExamCountdown === 'function') startExamCountdown();
           if (typeof updateManifestoDisplay === 'function') updateManifestoDisplay();
           if (typeof renderAllComponents === 'function') renderAllComponents();
           if (typeof refreshMetricsAndCharts === 'function') refreshMetricsAndCharts();
@@ -8389,7 +8572,11 @@
           try {
             closeMenu();
             updateMenuActiveHighlight(tabId);
-            if (typeof switchTab === 'function') {
+            if (tabId === 'examtracker') {
+              if (window.ExamSyllabusModule && typeof window.ExamSyllabusModule.activateTab === 'function') {
+                window.ExamSyllabusModule.activateTab();
+              }
+            } else if (typeof switchTab === 'function') {
               switchTab(tabId);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
