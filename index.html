@@ -122,26 +122,7 @@
 
     .app-scroll-body {
       flex: 1 1 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 96px);
-    }
-
-    /* NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR */
-    .st-bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 950;
-      background-color: var(--st-card);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border-top: 1px solid var(--st-border);
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-      padding-top: 0.45rem;
-      box-shadow: 0 -8px 28px -6px rgba(15, 23, 42, 0.08);
-    }
-    #super-tracker-root.dark .st-bottom-nav {
-      box-shadow: 0 -10px 32px -6px rgba(0, 0, 0, 0.72);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 32px);
     }
 
     #super-tracker-root .st-glass {
@@ -333,13 +314,7 @@
           </div>
 
           <!-- Single Consolidated Menu Trigger Button -->
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <!-- Live Realtime Sync Pill -->
-            <div id="headerLiveSyncPill" class="px-2.5 py-1.5 rounded-xl st-subtle border border-emerald-500/25 bg-emerald-500/5 flex items-center gap-1.5 text-[10px] font-mono font-extrabold text-emerald-600 dark:text-emerald-400" title="Firebase Realtime Database Sync Status">
-              <span id="headerLiveSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span id="headerLiveSyncText">Live</span>
-            </div>
-
+          <div class="flex items-center flex-shrink-0">
             <button type="button" id="btnHeaderConsolidatedMenu" onclick="window.SmartStudyMenu && window.SmartStudyMenu.toggleMenu()" aria-expanded="false" aria-controls="headerConsolidatedMenuDrawer" class="min-h-[44px] h-11 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-sky-500/30 active:scale-95 transition-all hover:brightness-110" title="Open All Sections, Profile, Backup & Account Menu">
               <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -480,33 +455,12 @@
 
     <!-- Hidden nav button proxies to preserve existing switchTab() & ExamSyllabusModule references -->
     <div class="hidden" aria-hidden="true">
+      <button type="button" id="navBtn_matrix"></button>
+      <button type="button" id="navBtn_spacedhub"></button>
+      <button type="button" id="navBtn_feynman"></button>
+      <button type="button" id="navBtn_analytics"></button>
       <button type="button" id="navBtn_examtracker"></button>
     </div>
-
-    <!-- NATIVE MOBILE-APP FIXED BOTTOM NAVIGATION BAR (4 CORE FEATURES) -->
-    <nav id="mobileAppBottomNav" aria-label="Primary App Navigation" class="st-bottom-nav px-3 sm:px-5">
-      <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
-        <button type="button" id="navBtn_matrix" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('matrix')" class="min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95">
-          <span class="text-base leading-none">📋</span>
-          <span class="tracking-tight">Matrix</span>
-        </button>
-
-        <button type="button" id="navBtn_spacedhub" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('spacedhub')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
-          <span class="text-base leading-none">🔁</span>
-          <span class="tracking-tight">Revision</span>
-        </button>
-
-        <button type="button" id="navBtn_feynman" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('feynman')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
-          <span class="text-base leading-none">💡</span>
-          <span class="tracking-tight">Recall</span>
-        </button>
-
-        <button type="button" id="navBtn_analytics" onclick="window.SmartStudyBottomNav && window.SmartStudyBottomNav.go('analytics')" class="min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95">
-          <span class="text-base leading-none">📈</span>
-          <span class="tracking-tight">Charts</span>
-        </button>
-      </div>
-    </nav>
 
   <!-- MAIN SCROLLABLE MOBILE CONTENT CONTAINER -->
   <main class="app-scroll-body px-3.5 sm:px-5 pt-4 space-y-4 max-w-lg mx-auto w-full">
@@ -2853,7 +2807,7 @@
     </div>
 
     <!-- IN-APP FLOATING TOAST -->
-    <div id="inAppToast" class="fixed bottom-28 left-1/2 transform -translate-x-1/2 z-[1100] translate-y-10 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-2xl bg-slate-900/90 text-white border border-sky-500/40 shadow-2xl flex items-center gap-2 text-xs font-bold whitespace-nowrap">
+    <div id="inAppToast" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[1100] translate-y-10 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-2xl bg-slate-900/90 text-white border border-sky-500/40 shadow-2xl flex items-center gap-2 text-xs font-bold whitespace-nowrap">
       <span id="toastIcon">💡</span>
       <span id="toastMsg">Action completed!</span>
     </div>
@@ -3625,19 +3579,15 @@
         if (t === tabId) {
           if (content) content.classList.remove('hidden');
           if (navBtn) {
-            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-[10.5px] flex flex-col items-center justify-center gap-0.5 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+            navBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95";
           }
         } else {
           if (content) content.classList.add('hidden');
           if (navBtn) {
-            navBtn.className = "min-h-[52px] py-1.5 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] font-bold text-[10.5px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95";
+            navBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
           }
         }
       });
-
-      if (window.SmartStudyMenu && typeof window.SmartStudyMenu.syncActiveSection === 'function') {
-        window.SmartStudyMenu.syncActiveSection(tabId);
-      }
 
       if (tabId === 'spacedhub') {
         populateSpacedHubSubjectFilter();
@@ -6237,9 +6187,15 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
         syncToFirebaseSafe();
+      }
+
+      function syncToFirebaseSafe() {
         try {
-          if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.syncNow === 'function') {
-            window.SmartStudyFirebaseAuth.syncNow();
+          if (typeof firebase !== 'undefined' && firebase.auth && firebase.database) {
+            const user = firebase.auth().currentUser;
+            if (user && user.uid) {
+              firebase.database().ref(`users/${user.uid}/examSyllabusTracker`).set(state).catch(() => {});
+            }
           }
         } catch (e) {}
       }
@@ -7598,33 +7554,6 @@
       let syncDebounceTimer = null;
       let liveProfileRef = null;
       let liveProfileHandler = null;
-      let connectedRef = null;
-      let connectedHandler = null;
-      let isRemoteSync = false;
-
-      function setSyncPillState(state) {
-        try {
-          const dot = document.getElementById('headerLiveSyncDot');
-          const txt = document.getElementById('headerLiveSyncText');
-          const pill = document.getElementById('headerLiveSyncPill');
-          if (!dot || !txt || !pill) return;
-
-          pill.className = 'px-2.5 py-1.5 rounded-xl st-subtle border flex items-center gap-1.5 text-[10px] font-mono font-extrabold transition-all';
-          if (state === 'syncing') {
-            pill.classList.add('border-sky-500/30', 'bg-sky-500/10', 'text-sky-600', 'dark:text-sky-400');
-            dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
-            txt.textContent = 'Syncing';
-          } else if (state === 'offline') {
-            pill.classList.add('border-amber-500/30', 'bg-amber-500/10', 'text-amber-600', 'dark:text-amber-400');
-            dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-            txt.textContent = 'Offline';
-          } else {
-            pill.classList.add('border-emerald-500/25', 'bg-emerald-500/5', 'text-emerald-600', 'dark:text-emerald-400');
-            dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-            txt.textContent = 'Live';
-          }
-        } catch (e) {}
-      }
 
       function encodeEmailKey(email) {
         return String(email || '')
@@ -7747,29 +7676,15 @@
           if (liveProfileRef && liveProfileHandler) {
             liveProfileRef.off('value', liveProfileHandler);
           }
-          if (connectedRef && connectedHandler) {
-            connectedRef.off('value', connectedHandler);
-          }
         } catch (e) {}
         liveProfileRef = null;
         liveProfileHandler = null;
-        connectedRef = null;
-        connectedHandler = null;
       }
 
       function attachRealtimeUserListener(uid) {
         detachRealtimeUserListener();
         if (!fbDb || !uid) return;
         try {
-          connectedRef = fbDb.ref('.info/connected');
-          connectedHandler = function (snap) {
-            try {
-              const isConnected = !!(snap && snap.val && snap.val());
-              setSyncPillState(isConnected ? 'live' : 'offline');
-            } catch (e) {}
-          };
-          connectedRef.on('value', connectedHandler);
-
           liveProfileRef = fbDb.ref(`smart_study_users/${uid}`);
           liveProfileHandler = function (snap) {
             try {
@@ -7777,30 +7692,16 @@
               if (!cloudVal || !cloudVal.profile) return;
               const localUpdated = currentUserRecord && currentUserRecord.workspace ? currentUserRecord.workspace.updatedAt : '';
               const cloudUpdated = cloudVal.workspace ? cloudVal.workspace.updatedAt : '';
-              const localProfileUpdated = currentUserRecord && currentUserRecord.profile ? currentUserRecord.profile.updatedAt : '';
-              const cloudProfileUpdated = cloudVal.profile ? cloudVal.profile.updatedAt : '';
-
-              if (cloudUpdated === localUpdated && cloudProfileUpdated === localProfileUpdated) {
-                setSyncPillState('live');
-                return;
-              }
-
-              isRemoteSync = true;
               currentUserRecord = cloudVal;
               localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(cloudVal));
               refreshLiveProfileDisplays();
-              applyUserSnapshotToLocal(cloudVal);
-              setSyncPillState('live');
-            } catch (err) {
-              // Defensive swallow
-            } finally {
-              setTimeout(() => { isRemoteSync = false; }, 120);
-            }
+              if (cloudUpdated && cloudUpdated !== localUpdated) {
+                applyUserSnapshotToLocal(cloudVal);
+              }
+            } catch (err) {}
           };
           liveProfileRef.on('value', liveProfileHandler);
-        } catch (e) {
-          setSyncPillState('offline');
-        }
+        } catch (e) {}
       }
 
       async function saveUserRecordToRealtimeDb(uid, emailKey, record) {
@@ -7845,29 +7746,21 @@
       }
 
       function scheduleAutoCloudSync() {
-        if (isRemoteSync) return;
         if (!currentUserRecord || !currentUserRecord.uid) return;
-        setSyncPillState('syncing');
         clearTimeout(syncDebounceTimer);
         syncDebounceTimer = setTimeout(async () => {
           try {
-            if (isRemoteSync) return;
             const snapshot = collectUserSnapshot();
             currentUserRecord.workspace = snapshot;
             localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(currentUserRecord));
             const emailKey = encodeEmailKey(currentUserRecord.profile.email);
-            const ok = await saveUserRecordToRealtimeDb(currentUserRecord.uid, emailKey, currentUserRecord);
+            await saveUserRecordToRealtimeDb(currentUserRecord.uid, emailKey, currentUserRecord);
             const statusEl = document.getElementById('footerCloudSyncStatus');
             if (statusEl) {
-              statusEl.textContent = ok
-                ? `Cloud Synced (${currentUserRecord.profile.email}) • Live`
-                : `Offline Cached (${currentUserRecord.profile.email}) • Will Sync Online`;
+              statusEl.textContent = `Cloud Synced (${currentUserRecord.profile.email}) • Live`;
             }
-            setSyncPillState(ok ? 'live' : 'offline');
-          } catch (e) {
-            setSyncPillState('offline');
-          }
-        }, 450);
+          } catch (e) {}
+        }, 1200);
       }
 
       function collectUserSnapshot() {
@@ -7928,11 +7821,6 @@
           if (typeof updateManifestoDisplay === 'function') updateManifestoDisplay();
           if (typeof renderAllComponents === 'function') renderAllComponents();
           if (typeof refreshMetricsAndCharts === 'function') refreshMetricsAndCharts();
-          if (typeof renderFeynmanCardsList === 'function') renderFeynmanCardsList();
-          if (typeof renderHourlyDensityGrid === 'function') renderHourlyDensityGrid();
-          if (typeof activeTab !== 'undefined' && activeTab === 'spacedhub' && typeof renderSpacedHubTable === 'function') {
-            renderSpacedHubTable();
-          }
           refreshLiveProfileDisplays();
         } catch (e) {}
       }
@@ -7947,18 +7835,6 @@
               return res;
             };
             window.persistAppState.__cloudSyncWrapped = true;
-          }
-
-          // Also sync custom 24-hour study clock & manifesto changes immediately
-          const origSetItem = localStorage.setItem.bind(localStorage);
-          if (!localStorage.__smartStudySyncHooked) {
-            localStorage.setItem = function (key, value) {
-              origSetItem(key, value);
-              if (!isRemoteSync && key && key !== AUTH_SESSION_STORAGE_KEY && (key.startsWith('st_') || key.startsWith('neokhata_exam_'))) {
-                scheduleAutoCloudSync();
-              }
-            };
-            localStorage.__smartStudySyncHooked = true;
           }
         } catch (e) {}
       }
@@ -8377,24 +8253,10 @@
         closeMenu,
         toggleMenu,
         navigateSection,
-        syncActiveSection: updateMenuActiveHighlight,
         runAction,
         openEditProfileModal,
         closeEditProfileModal,
         saveEditedUserProfile
-      };
-
-      window.SmartStudyBottomNav = {
-        go: function (tabId) {
-          try {
-            closeMenu();
-            updateMenuActiveHighlight(tabId);
-            if (typeof switchTab === 'function') {
-              switchTab(tabId);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } catch (e) {}
-        }
       };
     })();
   </script>
